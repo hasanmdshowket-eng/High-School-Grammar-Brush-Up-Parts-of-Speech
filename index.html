@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High School Grammar Lesson Brush Up</title>
+    <style>
+        /* --- General Setup & Accessibility --- */
+        :root {
+            --primary-color: #4a00e0;
+            --secondary-color: #8e2de2;
+            --text-color: #e0e0e0;
+            --bg-color-start: #1a1a2e;
+            --bg-color-end: #16213e;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --font-family: "Times New Roman", Times, serif;
+            --border-radius: 12px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, var(--bg-color-start), var(--bg-color-end));
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* --- Main Layout & View Management --- */
+        .app-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Glassmorphism Card Style --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Landing Page --- */
+        #landing-page .cover-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        #landing-page h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        #landing-page h2, #landing-page h3 {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .student-info-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .form-group input, .form-group select {
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: 2px solid var(--secondary-color);
+        }
+
+        .main-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .nav-button {
+            padding: 1.5rem 1rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .nav-button:hover, .nav-button:focus {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            outline: none;
+        }
+        
+        .nav-button svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        /* --- General UI Components --- */
+        .btn {
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover, .btn:focus {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            outline: none;
+        }
+
+        .btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-secondary {
+            background: #444;
+        }
+        .btn-secondary:hover {
+            background: #555;
+        }
+
+        .back-to-menu {
+            margin-bottom: 2rem;
+        }
+        
+        .view-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        /* --- Presentation View --- */
+        .topic-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .topic-tab {
+            padding: 0.7rem 1.2rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .topic-tab[aria-current="true"] {
+            background: var(--secondary-color);
+            color: white;
+            font-weight: bold;
+        }
+
+        .presentation-area {
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            padding: 1rem;
+        }
+
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .slide-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        @media (max-width: 768px) {
+            .slide-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .slide-visual {
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.1);
+            font-size: 120px; /* For emoji */
+            text-align: center;
+        }
+        
+        .slide-visual svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .slide-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .slide-text p {
+            margin-bottom: 1rem;
+        }
+
+        .study-notes-expander {
+            margin-top: 1rem;
+        }
+        
+        .study-notes-expander summary {
+            cursor: pointer;
+            font-weight: bold;
+            padding: 0.5rem;
+            border-radius: 8px;
+            background: var(--glass-bg);
+        }
+        
+        .study-notes-content {
+            padding: 1rem;
+            margin-top: 0.5rem;
+            border-left: 3px solid var(--secondary-color);
+            background: rgba(0,0,0,0.2);
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .study-notes-content ul, .study-notes-content ol {
+            list-style-position: inside;
+            padding-left: 1rem;
+        }
+        .study-notes-content a {
+            color: var(--secondary-color);
+        }
+
+        .presentation-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        
+        .progress-bar-container {
+            flex-grow: 1;
+            margin: 0 1rem;
+            height: 10px;
+            background: var(--glass-bg);
+            border-radius: 5px;
+        }
+        
+        #slide-progress-bar {
+            width: 0;
+            height: 100%;
+            background: var(--secondary-color);
+            border-radius: 5px;
+            transition: width 0.3s;
+        }
+
+        /* --- Quiz View --- */
+        .quiz-container {
+            max-width: 800px;
+            margin: auto;
+        }
+        
+        .question-block {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-left: 3px solid var(--primary-color);
+            background: rgba(0,0,0,0.1);
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .options-list label {
+            display: block;
+            padding: 0.8rem;
+            background: var(--glass-bg);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .options-list label:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .options-list input {
+            margin-right: 0.5rem;
+        }
+
+        .matching-question-container {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+        .matching-column {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .matching-column .item {
+            padding: 0.8rem;
+            background: var(--glass-bg);
+            border-radius: 8px;
+        }
+        
+        .quiz-footer {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        #quiz-results {
+            text-align: center;
+        }
+        
+        #quiz-results h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .review-item {
+            text-align: left;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        .review-item.correct {
+            border: 1px solid var(--success-color);
+            background: rgba(40, 167, 69, 0.1);
+        }
+        
+        .review-item.incorrect {
+            border: 1px solid var(--error-color);
+            background: rgba(220, 53, 69, 0.1);
+        }
+        
+        .review-explanation {
+            margin-top: 0.5rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* --- Open-Ended Questions View --- */
+        .open-ended-question textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            font-size: 1rem;
+            resize: vertical;
+        }
+        
+        .model-answer-expander summary {
+             cursor: pointer;
+             font-weight: bold;
+             margin-top: 1rem;
+             display: inline-block;
+        }
+
+        /* --- UPDATED Simulation View Styles --- */
+        #simulation-content {
+            margin-top: 1.5rem;
+        }
+        #sim-instructions {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        #sim-base-sentence {
+            text-align: center;
+            font-style: italic;
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+        #sim-workspace-input {
+            width: 100%;
+            min-height: 100px;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            border: 2px dashed var(--glass-border);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            font-size: 1.2rem;
+            resize: vertical;
+            margin-bottom: 1.5rem;
+        }
+        #sim-workspace-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        #sim-tile-bank {
+            min-height: 80px;
+            background: rgba(0,0,0,0.2);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+        .sim-tile {
+            padding: 0.6rem 1.2rem;
+            background: var(--secondary-color);
+            border-radius: 8px;
+            user-select: none;
+        }
+        #sim-controls {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        #sim-readout {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* --- Report View --- */
+        #report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        #report-table th, #report-table td {
+            border: 1px solid var(--glass-border);
+            padding: 0.8rem;
+            text-align: left;
+        }
+        
+        #report-table th {
+            background: var(--glass-bg);
+        }
+        
+        /* --- Utility Classes --- */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* --- Print Styles --- */
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+                font-family: "Times New Roman", Times, serif;
+            }
+            .app-container {
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            .glass-card, .nav-button, .btn, .topic-selector, .presentation-controls, .back-to-menu {
+                display: none;
+            }
+            .view.active {
+                display: block;
+            }
+            #report-view {
+                display: block !important;
+            }
+            #report-table, #report-table th, #report-table td {
+                border: 1px solid #ccc;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="app-container">
+        <!-- LANDING PAGE VIEW -->
+        <main id="landing-page" class="view active">
+            <div class="glass-card">
+                <header class="cover-title">
+                    <h1>High School Grammar Lesson Brush Up: Parts of Speech</h1>
+                    <h2>Teacher: MD Showket Hasan</h2>
+                    <h3>Final Exam Lesson, Term 1, 2025</h3>
+                </header>
+
+                <section class="student-info-form" aria-labelledby="student-info-heading">
+                    <h4 id="student-info-heading" class="visually-hidden">Student Information</h4>
+                    <div class="form-group">
+                        <label for="student-name">Student Name</label>
+                        <input type="text" id="student-name" name="student-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="student-number">Student Number</label>
+                        <input type="text" id="student-number" name="student-number">
+                    </div>
+                    <div class="form-group">
+                        <label for="student-grade">Grade</label>
+                        <input type="text" id="student-grade" name="student-grade" value="High School" readonly>
+                    </div>
+                </section>
+
+                <nav class="main-nav" role="navigation" aria-label="Main Navigation">
+                    <button class="nav-button" data-view="presentation-view">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h6v2H7v-2z"></path></svg>
+                        Presentation
+                    </button>
+                    <button class="nav-button" data-view="quiz-view">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-7v2h2v-2h-2zm2-1.645A3.502 3.502 0 0 0 12 6.5a3.5 3.5 0 0 0-3.5 3.5h2a1.5 1.5 0 1 1 3 0c0 .553-.29 1.083-.789 1.48L12 12.5v1.855l.001.005H13z"></path></svg>
+                        Pop Quiz
+                    </button>
+                    <button class="nav-button" data-view="open-ended-view">
+                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"></path></svg>
+                        Open-ended Questions
+                    </button>
+                    <button class="nav-button" data-view="simulation-view">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.485 18.979 10 21.464 7.515 18.979 10 16.495l2.485 2.484zM16.495 10l2.484 2.485L16.495 15 14 12.515 16.495 10zM10 7.515 12.485 5.03 15 7.515 12.515 10 10 7.515zM5.03 12.485 2.546 10l2.484-2.485L7.515 10 5.03 12.485zM12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"></path></svg>
+                        Hands-on Activity
+                    </button>
+                    <button class="nav-button" data-view="report-view">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16 2H8C4.691 2 2 4.691 2 8v13a1 1 0 0 0 1 1h13c3.309 0 6-2.691 6-6V8c0-3.309-2.691-6-6-6zm4 14c0 2.206-1.794 4-4 4H4V8c0-2.206 1.794-4 4-4h8c2.206 0 4 1.794 4 4v8zM9 10h6v2H9v-2zm0 4h6v2H9v-2z"></path></svg>
+                        Grading Report
+                    </button>
+                </nav>
+            </div>
+        </main>
+
+        <!-- PRESENTATION VIEW -->
+        <section id="presentation-view" class="view" aria-labelledby="presentation-heading">
+            <button class="btn back-to-menu"> &larr; Back to Menu</button>
+            <div class="glass-card">
+                <h2 id="presentation-heading" class="view-header">Presentation</h2>
+                <nav class="topic-selector" role="navigation" aria-label="Presentation Topics">
+                    <!-- Topic tabs will be generated by JS -->
+                </nav>
+                <div id="presentation-content" class="presentation-area">
+                    <!-- Slides will be generated by JS -->
+                </div>
+                <div class="presentation-controls">
+                    <button id="prev-slide-btn" class="btn">&larr; Previous</button>
+                    <div class="progress-bar-container">
+                        <div id="slide-progress-bar"></div>
+                    </div>
+                    <span id="slide-counter">Slide 1/20</span>
+                    <button id="next-slide-btn" class="btn">Next &rarr;</button>
+                </div>
+                 <div id="references-container" style="margin-top: 2rem;"></div>
+            </div>
+        </section>
+
+        <!-- QUIZ VIEW -->
+        <section id="quiz-view" class="view" aria-labelledby="quiz-heading">
+            <button class="btn back-to-menu"> &larr; Back to Menu</button>
+             <div class="glass-card">
+                <h2 id="quiz-heading" class="view-header">Pop Quiz</h2>
+                <nav class="topic-selector" role="navigation" aria-label="Quiz Topics">
+                    <!-- Topic tabs will be generated by JS -->
+                </nav>
+                <div id="quiz-content" class="quiz-container">
+                    <!-- Quiz questions will be generated by JS -->
+                </div>
+             </div>
+        </section>
+
+        <!-- OPEN-ENDED QUESTIONS VIEW -->
+        <section id="open-ended-view" class="view" aria-labelledby="open-ended-heading">
+             <button class="btn back-to-menu"> &larr; Back to Menu</button>
+             <div class="glass-card">
+                <h2 id="open-ended-heading" class="view-header">Open-ended Questions</h2>
+                <nav class="topic-selector" role="navigation" aria-label="Open-ended Topics">
+                    <!-- Topic tabs will be generated by JS -->
+                </nav>
+                <div id="open-ended-content">
+                    <!-- Questions will be generated by JS -->
+                </div>
+             </div>
+        </section>
+
+        <!-- SIMULATION VIEW -->
+        <section id="simulation-view" class="view" aria-labelledby="simulation-heading">
+            <button class="btn back-to-menu"> &larr; Back to Menu</button>
+            <div class="glass-card">
+                <h2 id="simulation-heading" class="view-header">Hands-on Activity: Sentence Builder & Fixer</h2>
+                <nav class="topic-selector" role="navigation" aria-label="Simulation Topics">
+                    <!-- Topic tabs will be generated by JS -->
+                </nav>
+                <div id="simulation-content">
+                    <p id="sim-instructions"></p>
+                    <p id="sim-base-sentence"></p>
+                    <textarea id="sim-workspace-input" placeholder="Type your full sentence here..."></textarea>
+                    <p><strong>Word Bank (for reference):</strong></p>
+                    <div id="sim-tile-bank"></div>
+                    <div id="sim-controls">
+                        <button id="sim-check-btn" class="btn">Check Answer</button>
+                        <button id="sim-reset-btn" class="btn btn-secondary">Reset</button>
+                        <button id="sim-next-btn" class="btn">Next Puzzle</button>
+                    </div>
+                    <div id="sim-readout"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORT VIEW -->
+        <section id="report-view" class="view" aria-labelledby="report-heading">
+            <button class="btn back-to-menu"> &larr; Back to Menu</button>
+            <div class="glass-card">
+                <h2 id="report-heading" class="view-header">Grading Report</h2>
+                <div id="report-student-info" style="margin-bottom: 1rem;"></div>
+                <div id="report-content">
+                    <!-- Report table will be generated here -->
+                </div>
+                <div class="report-actions" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <button id="download-doc-btn" class="btn">Download Grading Report (.doc)</button>
+                    <button id="download-csv-btn" class="btn">Download CSV</button>
+                    <button id="reset-data-btn" class="btn btn-secondary">Reset All Data</button>
+                </div>
+            </div>
+        </section>
+        
+        <div id="aria-live-region" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    </div>
+
+    <script>
+    // --- Polyfill for requestIdleCallback ---
+    window.requestIdleCallback = window.requestIdleCallback || function(cb) {
+        var start = Date.now();
+        return setTimeout(function() {
+            cb({
+                didTimeout: false,
+                timeRemaining: function() {
+                    return Math.max(0, 50 - (Date.now() - start));
+                }
+            });
+        }, 1);
+    };
+
+    window.cancelIdleCallback = window.cancelIdleCallback || function(id) {
+        clearTimeout(id);
+    };
+    
+    // --- Application State and Initialization ---
+    document.addEventListener('DOMContentLoaded', () => {
+        // Data will be lazy-loaded
+        let presentationData = null;
+        let quizData = null;
+        let openEndedData = null;
+        let simulationData = null;
+
+        const appState = {
+            currentView: 'landing-page',
+            studentInfo: { name: '', number: '', grade: 'High School' },
+            quizScores: {},
+            openEndedAnswers: {},
+            simulationResults: {}
+        };
+
+        const views = document.querySelectorAll('.view');
+        const navButtons = document.querySelectorAll('.nav-button');
+        const backButtons = document.querySelectorAll('.back-to-menu');
+        const studentNameInput = document.getElementById('student-name');
+        const studentNumberInput = document.getElementById('student-number');
+        const studentGradeInput = document.getElementById('student-grade');
+        const ariaLiveRegion = document.getElementById('aria-live-region');
+
+        // --- Data Loading ---
+        function loadData(dataType) {
+            return new Promise((resolve) => {
+                requestIdleCallback(() => {
+                    switch(dataType) {
+                        case 'presentation':
+                            if (!presentationData) presentationData = getPresentationData();
+                            resolve(presentationData);
+                            break;
+                        case 'quiz':
+                            if (!quizData) quizData = getQuizData();
+                            resolve(quizData);
+                            break;
+                        case 'open-ended':
+                            if (!openEndedData) openEndedData = getOpenEndedData();
+                            resolve(openEndedData);
+                            break;
+                        case 'simulation':
+                            if (!simulationData) simulationData = getSimulationData();
+                            resolve(simulationData);
+                            break;
+                        default:
+                            resolve(null);
+                    }
+                });
+            });
+        }
+        
+        // --- Navigation and View Management ---
+        function switchView(viewId) {
+            views.forEach(view => view.classList.remove('active'));
+            const targetView = document.getElementById(viewId);
+            if (targetView) {
+                targetView.classList.add('active');
+                appState.currentView = viewId;
+                window.location.hash = viewId;
+                
+                const viewTitle = targetView.querySelector('.view-header, h1')?.textContent || viewId;
+                ariaLiveRegion.textContent = `Navigated to ${viewTitle}`;
+                
+                const mainHeading = targetView.querySelector('h1, h2');
+                if (mainHeading) {
+                    mainHeading.setAttribute('tabindex', '-1');
+                    mainHeading.focus();
+                }
+
+                switch(viewId) {
+                    case 'presentation-view': loadData('presentation').then(initPresentationView); break;
+                    case 'quiz-view': loadData('quiz').then(initQuizView); break;
+                    case 'open-ended-view': loadData('open-ended').then(initOpenEndedView); break;
+                    case 'simulation-view': loadData('simulation').then(initSimulationView); break;
+                    case 'report-view': generateReport(); break;
+                }
+            }
+        }
+
+        navButtons.forEach(button => button.addEventListener('click', () => {
+            saveStudentInfo();
+            switchView(button.getAttribute('data-view'));
+        }));
+
+        backButtons.forEach(button => button.addEventListener('click', () => switchView('landing-page')));
+
+        // --- Data Persistence (localStorage) ---
+        const STORAGE_PREFIX = 'g7grammar_';
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_PREFIX + 'studentInfo', JSON.stringify(appState.studentInfo));
+                localStorage.setItem(STORAGE_PREFIX + 'quizScores', JSON.stringify(appState.quizScores));
+                localStorage.setItem(STORAGE_PREFIX + 'openEndedAnswers', JSON.stringify(appState.openEndedAnswers));
+                localStorage.setItem(STORAGE_PREFIX + 'simulationResults', JSON.stringify(appState.simulationResults));
+            } catch (e) { console.error("Failed to save state", e); }
+        }
+
+        function loadState() {
+            try {
+                const studentInfo = JSON.parse(localStorage.getItem(STORAGE_PREFIX + 'studentInfo'));
+                if (studentInfo) appState.studentInfo = studentInfo;
+
+                const quizScores = JSON.parse(localStorage.getItem(STORAGE_PREFIX + 'quizScores'));
+                if (quizScores) appState.quizScores = quizScores;
+
+                const openEndedAnswers = JSON.parse(localStorage.getItem(STORAGE_PREFIX + 'openEndedAnswers'));
+                if (openEndedAnswers) appState.openEndedAnswers = openEndedAnswers;
+                
+                const simulationResults = JSON.parse(localStorage.getItem(STORAGE_PREFIX + 'simulationResults'));
+                if (simulationResults) appState.simulationResults = simulationResults;
+
+                studentNameInput.value = appState.studentInfo.name || '';
+                studentNumberInput.value = appState.studentInfo.number || '';
+                studentGradeInput.value = appState.studentInfo.grade || 'High School';
+            } catch (e) { console.error("Failed to load state", e); }
+        }
+        
+        function saveStudentInfo() {
+            appState.studentInfo.name = studentNameInput.value.trim();
+            appState.studentInfo.number = studentNumberInput.value.trim();
+            appState.studentInfo.grade = studentGradeInput.value.trim();
+            saveState();
+        }
+        
+        [studentNameInput, studentNumberInput, studentGradeInput].forEach(input => {
+            input.addEventListener('change', saveStudentInfo);
+        });
+
+        // --- Presentation View Logic ---
+        let currentTopicIndex = 0;
+        let currentSlideIndex = 0;
+
+        function initPresentationView(data) {
+            const topicSelector = document.querySelector('#presentation-view .topic-selector');
+            topicSelector.innerHTML = '';
+            data.topics.forEach((topic, index) => {
+                const tab = document.createElement('button');
+                tab.className = 'topic-tab';
+                tab.textContent = topic.title;
+                tab.setAttribute('role', 'tab');
+                tab.setAttribute('aria-selected', index === currentTopicIndex);
+                tab.addEventListener('click', () => {
+                    currentTopicIndex = index;
+                    currentSlideIndex = 0;
+                    renderPresentation();
+                });
+                topicSelector.appendChild(tab);
+            });
+            renderPresentation();
+            setupPresentationControls();
+            renderReferences(data.references);
+        }
+
+        function renderPresentation() {
+            loadData('presentation').then(data => {
+                const topic = data.topics[currentTopicIndex];
+                const slide = topic.slides[currentSlideIndex];
+                const contentArea = document.getElementById('presentation-content');
+                
+                contentArea.innerHTML = `
+                    <article class="slide active" id="slide-${currentTopicIndex}-${currentSlideIndex}">
+                        <div class="slide-content">
+                            <div class="slide-visual" role="img" aria-label="${slide.visual.alt}">
+                                ${slide.visual.emoji}
+                            </div>
+                            <div class="slide-text">
+                                <h3>${slide.title}</h3>
+                                <p>${slide.text}</p>
+                                <details class="study-notes-expander">
+                                    <summary>Study Notes</summary>
+                                    <div class="study-notes-content">${slide.notes}</div>
+                                </details>
+                            </div>
+                        </div>
+                    </article>
+                `;
+                updatePresentationUI();
+            });
+        }
+        
+        function updatePresentationUI() {
+            loadData('presentation').then(data => {
+                const topic = data.topics[currentTopicIndex];
+                const totalSlides = topic.slides.length;
+                
+                document.querySelectorAll('#presentation-view .topic-tab').forEach((tab, index) => {
+                    tab.setAttribute('aria-selected', index === currentTopicIndex);
+                    tab.setAttribute('aria-current', index === currentTopicIndex ? 'true' : 'false');
+                });
+                
+                document.getElementById('slide-counter').textContent = `Slide ${currentSlideIndex + 1}/${totalSlides}`;
+                document.getElementById('slide-progress-bar').style.width = `${((currentSlideIndex + 1) / totalSlides) * 100}%`;
+                document.getElementById('prev-slide-btn').disabled = currentSlideIndex === 0;
+                document.getElementById('next-slide-btn').disabled = currentSlideIndex === totalSlides - 1;
+                
+                ariaLiveRegion.textContent = `Showing slide ${currentSlideIndex + 1}: ${topic.slides[currentSlideIndex].title}`;
+            });
+        }
+
+        function setupPresentationControls() {
+            document.getElementById('prev-slide-btn').addEventListener('click', () => {
+                if (currentSlideIndex > 0) { currentSlideIndex--; renderPresentation(); }
+            });
+            document.getElementById('next-slide-btn').addEventListener('click', () => {
+                loadData('presentation').then(data => {
+                    if (currentSlideIndex < data.topics[currentTopicIndex].slides.length - 1) { currentSlideIndex++; renderPresentation(); }
+                });
+            });
+            document.addEventListener('keydown', (e) => {
+                if (appState.currentView === 'presentation-view') {
+                    if (e.key === 'ArrowLeft') document.getElementById('prev-slide-btn').click();
+                    else if (e.key === 'ArrowRight') document.getElementById('next-slide-btn').click();
+                }
+            });
+        }
+        
+        function renderReferences(references) {
+            const container = document.getElementById('references-container');
+            const listItems = references.map((ref, i) => `<li>[${i+1}] ${ref.title}. Available at: <a href="${ref.url}" target="_blank" rel="noopener noreferrer">${ref.url}</a></li>`).join('');
+            container.innerHTML = `
+                <details class="study-notes-expander">
+                    <summary>References</summary>
+                    <div class="study-notes-content"><ol>${listItems}</ol></div>
+                </details>`;
+        }
+
+        // --- Quiz View Logic ---
+        let currentQuizTopicIndex = 0;
+
+        function initQuizView(data) {
+            const topicSelector = document.querySelector('#quiz-view .topic-selector');
+            topicSelector.innerHTML = '';
+            data.topics.forEach((topic, index) => {
+                const tab = document.createElement('button');
+                tab.className = 'topic-tab';
+                tab.textContent = topic.title;
+                tab.addEventListener('click', () => {
+                    currentQuizTopicIndex = index;
+                    renderQuiz();
+                });
+                topicSelector.appendChild(tab);
+            });
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            loadData('quiz').then(data => {
+                const topic = data.topics[currentQuizTopicIndex];
+                const quizContent = document.getElementById('quiz-content');
+                
+                let questionsHtml = topic.questions.map((q, i) => {
+                    if (q.type === 'matching') {
+                        const premises = q.premises.map((p, j) => `<div class="item">${p}</div>`).join('');
+                        const options = q.options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+                        const selects = q.premises.map((p, j) => `<select name="q${i}-${j}"><option value="">Select...</option>${options}</select>`).join('');
+                        return `<div class="question-block">
+                                    <p class="question-text">${i + 1}. ${q.question}</p>
+                                    <div class="matching-question-container">
+                                        <div class="matching-column">${premises}</div>
+                                        <div class="matching-column" style="gap: 1.5rem;">${'→'.repeat(q.premises.length).split('').join('<br>')}</div>
+                                        <div class="matching-column">${selects}</div>
+                                    </div>
+                                </div>`;
+                    } else { // MCQ and T/F
+                        const optionsHtml = q.options.map((opt, j) => `<li><label><input type="radio" name="q${i}" value="${j}"> ${opt}</label></li>`).join('');
+                        return `<div class="question-block">
+                                    <p class="question-text">${i + 1}. ${q.question}</p>
+                                    <ul class="options-list">${optionsHtml}</ul>
+                                </div>`;
+                    }
+                }).join('');
+                
+                quizContent.innerHTML = `<form id="quiz-form">${questionsHtml}<div class="quiz-footer"><button type="submit" class="btn">Submit Quiz</button></div></form><div id="quiz-results" style="display: none;"></div>`;
+                document.getElementById('quiz-form').addEventListener('submit', handleQuizSubmit);
+                
+                document.querySelectorAll('#quiz-view .topic-tab').forEach((tab, index) => {
+                    tab.setAttribute('aria-current', index === currentQuizTopicIndex ? 'true' : 'false');
+                });
+            });
+        }
+        
+        function handleQuizSubmit(event) {
+            event.preventDefault();
+            loadData('quiz').then(data => {
+                const topic = data.topics[currentQuizTopicIndex];
+                const form = event.target;
+                const formData = new FormData(form);
+                let score = 0;
+                let results = [];
+
+                topic.questions.forEach((q, i) => {
+                    if (q.type === 'matching') {
+                        let correctMatches = 0;
+                        let userAnswers = [];
+                        let correctAnswers = q.answers;
+                        q.premises.forEach((p, j) => {
+                            const userAnswer = formData.get(`q${i}-${j}`);
+                            userAnswers.push(userAnswer);
+                            if (userAnswer === correctAnswers[j]) correctMatches++;
+                        });
+                        const isCorrect = correctMatches === q.premises.length;
+                        if(isCorrect) score++;
+                        results.push({
+                            question: q.question,
+                            userAnswer: `Your matches: ${userAnswers.join(', ')}`,
+                            correctAnswer: `Correct matches: ${correctAnswers.join(', ')}`,
+                            explanation: q.explanation,
+                            isCorrect: isCorrect
+                        });
+                    } else {
+                        const userAnswerIndex = formData.get(`q${i}`);
+                        const isCorrect = userAnswerIndex !== null && q.options[parseInt(userAnswerIndex)] === q.answer;
+                        if (isCorrect) score++;
+                        results.push({
+                            question: q.question,
+                            userAnswer: userAnswerIndex !== null ? q.options[userAnswerIndex] : "No answer",
+                            correctAnswer: q.answer,
+                            explanation: q.explanation,
+                            isCorrect: isCorrect
+                        });
+                    }
+                });
+                
+                const percentage = (score / topic.questions.length) * 100;
+                appState.quizScores[topic.id] = { score, total: topic.questions.length, percentage: percentage.toFixed(1) };
+                saveState();
+                displayQuizResults(results, score, topic.questions.length);
+            });
+        }
+        
+        function displayQuizResults(results, score, total) {
+            const resultsContainer = document.getElementById('quiz-results');
+            document.getElementById('quiz-form').style.display = 'none';
+            resultsContainer.style.display = 'block';
+            
+            const resultsHtml = results.map(res => `
+                <div class="review-item ${res.isCorrect ? 'correct' : 'incorrect'}">
+                    <p class="question-text">${res.question}</p>
+                    <p>Your answer: ${res.userAnswer}</p>
+                    ${!res.isCorrect ? `<p>Correct answer: ${res.correctAnswer}</p>` : ''}
+                    <p class="review-explanation"><strong>Explanation:</strong> ${res.explanation}</p>
+                </div>`).join('');
+            
+            resultsContainer.innerHTML = `<h3>Your Score: ${score} / ${total} (${((score/total)*100).toFixed(1)}%)</h3>${resultsHtml}<div class="quiz-footer"><button class="btn" id="retake-quiz-btn">Retake Quiz</button></div>`;
+            document.getElementById('retake-quiz-btn').addEventListener('click', renderQuiz);
+        }
+
+        // --- Open-Ended View Logic ---
+        let currentOpenEndedTopicIndex = 0;
+        
+        function initOpenEndedView(data) {
+            const topicSelector = document.querySelector('#open-ended-view .topic-selector');
+            topicSelector.innerHTML = '';
+            data.topics.forEach((topic, index) => {
+                const tab = document.createElement('button');
+                tab.className = 'topic-tab';
+                tab.textContent = topic.title;
+                tab.addEventListener('click', () => {
+                    currentOpenEndedTopicIndex = index;
+                    renderOpenEndedQuestions();
+                });
+                topicSelector.appendChild(tab);
+            });
+            renderOpenEndedQuestions();
+        }
+
+        function renderOpenEndedQuestions() {
+            loadData('open-ended').then(data => {
+                const topic = data.topics[currentOpenEndedTopicIndex];
+                const contentArea = document.getElementById('open-ended-content');
+                
+                const questionsHtml = topic.questions.map((q, i) => {
+                    const savedAnswer = appState.openEndedAnswers[topic.id]?.[i]?.answer || '';
+                    return `<div class="question-block open-ended-question">
+                                <label for="oq-${topic.id}-${i}" class="question-text">${i + 1}. ${q.question}</label>
+                                <textarea id="oq-${topic.id}-${i}" data-topic-id="${topic.id}" data-q-index="${i}">${savedAnswer}</textarea>
+                                <details class="model-answer-expander"><summary>Show Model Answer</summary><div class="study-notes-content">${q.modelAnswer}</div></details>
+                            </div>`;
+                }).join('');
+                contentArea.innerHTML = questionsHtml;
+                
+                contentArea.querySelectorAll('textarea').forEach(textarea => {
+                    textarea.addEventListener('change', (e) => {
+                        const { topicId, qIndex } = e.target.dataset;
+                        if (!appState.openEndedAnswers[topicId]) appState.openEndedAnswers[topicId] = {};
+                        appState.openEndedAnswers[topicId][qIndex] = { answer: e.target.value };
+                        saveState();
+                    });
+                });
+
+                document.querySelectorAll('#open-ended-view .topic-tab').forEach((tab, index) => {
+                    tab.setAttribute('aria-current', index === currentOpenEndedTopicIndex ? 'true' : 'false');
+                });
+            });
+        }
+
+        // --- UPDATED Simulation View Logic ---
+        let currentSimTopicIndex = 0;
+        let currentSimPuzzleIndex = 0;
+
+        function initSimulationView(data) {
+            const topicSelector = document.querySelector('#simulation-view .topic-selector');
+            topicSelector.innerHTML = '';
+            data.topics.forEach((topic, index) => {
+                const tab = document.createElement('button');
+                tab.className = 'topic-tab';
+                tab.textContent = topic.title;
+                tab.addEventListener('click', () => {
+                    currentSimTopicIndex = index;
+                    currentSimPuzzleIndex = 0;
+                    renderSimulation();
+                });
+                topicSelector.appendChild(tab);
+            });
+            
+            document.getElementById('sim-check-btn').addEventListener('click', checkSimAnswer);
+            document.getElementById('sim-reset-btn').addEventListener('click', renderSimulation);
+            document.getElementById('sim-next-btn').addEventListener('click', () => {
+                loadData('simulation').then(data => {
+                    const puzzles = data.topics[currentSimTopicIndex].puzzles;
+                    currentSimPuzzleIndex = (currentSimPuzzleIndex + 1) % puzzles.length;
+                    renderSimulation();
+                });
+            });
+            
+            renderSimulation();
+        }
+
+        function renderSimulation() {
+            loadData('simulation').then(data => {
+                const topic = data.topics[currentSimTopicIndex];
+                const puzzle = topic.puzzles[currentSimPuzzleIndex];
+                
+                document.getElementById('sim-instructions').textContent = puzzle.instruction;
+                document.getElementById('sim-base-sentence').textContent = `Base Sentence: "${puzzle.base.join(' ')}"`;
+                
+                const workspaceInput = document.getElementById('sim-workspace-input');
+                workspaceInput.value = '';
+                workspaceInput.focus();
+
+                const tileBank = document.getElementById('sim-tile-bank');
+                tileBank.innerHTML = '';
+                puzzle.tiles.forEach(tileText => {
+                    const tileEl = document.createElement('div');
+                    tileEl.className = 'sim-tile';
+                    tileEl.textContent = tileText;
+                    tileBank.appendChild(tileEl);
+                });
+
+                document.getElementById('sim-readout').innerHTML = '';
+                
+                document.querySelectorAll('#simulation-view .topic-tab').forEach((tab, index) => {
+                    tab.setAttribute('aria-current', index === currentSimTopicIndex ? 'true' : 'false');
+                });
+            });
+        }
+
+        function checkSimAnswer() {
+            loadData('simulation').then(data => {
+                const puzzle = data.topics[currentSimTopicIndex].puzzles[currentSimPuzzleIndex];
+                const userInput = document.getElementById('sim-workspace-input').value;
+                
+                const { isCorrect, feedback } = puzzle.validator(userInput);
+                
+                const readout = document.getElementById('sim-readout');
+                readout.innerHTML = `<p style="color: ${isCorrect ? 'var(--success-color)' : 'var(--error-color)'}; font-weight: bold;">${feedback}</p>`;
+                
+                appState.simulationResults[data.topics[currentSimTopicIndex].id] = {
+                    puzzle: puzzle.instruction,
+                    result: isCorrect ? 'Correct' : 'Incorrect',
+                    answer: userInput
+                };
+                saveState();
+            });
+        }
+
+        // --- Report View Logic ---
+        function generateReport() {
+            const studentInfoContainer = document.getElementById('report-student-info');
+            const reportContentContainer = document.getElementById('report-content');
+            
+            studentInfoContainer.innerHTML = `
+                <p><strong>Student Name:</strong> ${appState.studentInfo.name || 'N/A'}</p>
+                <p><strong>Student Number:</strong> ${appState.studentInfo.number || 'N/A'}</p>
+                <p><strong>Grade:</strong> ${appState.studentInfo.grade || 'N/A'}</p>
+                <p><strong>Report Date:</strong> ${new Date().toLocaleString()}</p>`;
+            
+            let quizRows = Object.entries(appState.quizScores).map(([topicId, scoreData]) => `
+                <tr>
+                    <td>Pop Quiz: ${topicId.replace(/_/g, ' ')}</td>
+                    <td>${scoreData.score}/${scoreData.total}</td>
+                    <td>${scoreData.percentage}%</td>
+                </tr>`).join('');
+
+            let openEndedRows = Object.entries(appState.openEndedAnswers).map(([topicId, answers]) => {
+                const answeredCount = Object.values(answers).filter(a => a.answer.trim() !== '').length;
+                return answeredCount > 0 ? `
+                    <tr>
+                        <td>Open-Ended: ${topicId.replace(/_/g, ' ')}</td>
+                        <td>${answeredCount} answered</td>
+                        <td>N/A (Manual Grade)</td>
+                    </tr>` : '';
+            }).join('');
+            
+            reportContentContainer.innerHTML = `
+                <table id="report-table">
+                    <thead><tr><th>Activity</th><th>Score / Status</th><th>Percentage</th></tr></thead>
+                    <tbody>
+                        ${quizRows || '<tr><td colspan="3">No quiz data available.</td></tr>'}
+                        ${openEndedRows || '<tr><td colspan="3">No open-ended answers saved.</td></tr>'}
+                    </tbody>
+                </table>`;
+        }
+        
+        document.getElementById('download-doc-btn').addEventListener('click', () => {
+            const header = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Grading Report</title></head><body>`;
+            const sourceHTML = header + `<h1>Grading Report</h1>` + document.getElementById('report-student-info').innerHTML + document.getElementById('report-table').outerHTML + '</body></html>';
+            const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(sourceHTML);
+            const fileDownload = document.createElement("a");
+            fileDownload.href = source;
+            fileDownload.download = 'grammar-report.doc';
+            document.body.appendChild(fileDownload);
+            fileDownload.click();
+            document.body.removeChild(fileDownload);
+        });
+
+        document.getElementById('download-csv-btn').addEventListener('click', () => {
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Activity,Score,Total,Percentage\r\n";
+            for (const topicId in appState.quizScores) {
+                const scoreData = appState.quizScores[topicId];
+                csvContent += `Pop Quiz ${topicId.replace(/_/g, ' ')},${scoreData.score},${scoreData.total},${scoreData.percentage}\r\n`;
+            }
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "grammar-report.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+        
+        document.getElementById('reset-data-btn').addEventListener('click', () => {
+            if (confirm("Are you sure you want to reset all saved data? This cannot be undone.")) {
+                Object.keys(localStorage).forEach(key => {
+                    if (key.startsWith(STORAGE_PREFIX)) localStorage.removeItem(key);
+                });
+                Object.assign(appState, { studentInfo: { name: '', number: '', grade: 'High School' }, quizScores: {}, openEndedAnswers: {}, simulationResults: {} });
+                loadState();
+                alert("All data has been reset.");
+            }
+        });
+
+        // --- Initial Load ---
+        loadState();
+        const hash = window.location.hash.substring(1);
+        if (hash && document.getElementById(hash)) switchView(hash);
+        else switchView('landing-page');
+    });
+    
+    // --- DATA DEFINITIONS (Lazy-loaded) ---
+    function getPresentationData() {
+        // NOTE: All content is now fully populated.
+        return {
+            topics: [
+                {
+                    title: "Adjectives vs Adverbs",
+                    slides: [
+                        { title: "Overview & Objectives", text: "Welcome! In this lesson, we'll master the difference between adjectives and adverbs to make our writing more precise and powerful.", visual: { emoji: '🗺️', alt: "Map emoji" }, notes: "Our goal is to confidently choose the right modifier every time. We'll look at definitions, common mix-ups, and special cases." },
+                        { title: "Core Definitions", text: "An ADJECTIVE describes a noun or pronoun. An ADVERB describes a verb, an adjective, or another adverb.", visual: { emoji: '🎨', alt: "Artist palette emoji" }, notes: "Think of adjectives as 'painting' a picture of a thing (a <b>colorful</b> bird), and adverbs as describing how an action is done (the bird sang <b>beautifully</b>)." },
+                        { title: "The Fundamental Rule", text: "Who modifies whom? Adjectives stick to nouns/pronouns. Adverbs modify almost everything else related to actions and descriptions.", visual: { emoji: '🔗', alt: "Link emoji" }, notes: "Example: The <b>quick</b> (adj.) <b>fox</b> (noun) jumped <b>quickly</b> (adv.) over the dog. The adjective 'quick' is linked to the noun 'fox'." },
+                        { title: "Questions Adjectives Answer", text: "Adjectives answer: What kind? (<b>red</b> car), How many? (<b>three</b> cars), Which one? (<b>that</b> car), and Whose? (<b>my</b> car).", visual: { emoji: '❓', alt: "Question mark emoji" }, notes: "These questions help you identify if a word is describing a noun. If it answers one of these, it's likely an adjective." },
+                        { title: "Questions Adverbs Answer", text: "Adverbs answer: How? (drove <b>carefully</b>), When? (arrived <b>yesterday</b>), Where? (stayed <b>nearby</b>), and To what extent? (<b>very</b> tired).", visual: { emoji: '🤔', alt: "Thinking face emoji" }, notes: "These questions focus on the circumstances of an action or the degree of a quality. They add detail to the verb or description." },
+                        { title: "Verbs of Sensation", text: "Verbs like feel, taste, smell, sound, and look are special. They are often followed by an adjective, not an adverb.", visual: { emoji: '👃', alt: "Nose emoji" }, notes: "These are called linking verbs because they link the subject to a description. Example: The flower smells <b>sweet</b> (not sweetly). The adjective 'sweet' describes the flower." },
+                        { title: "State vs. Action", text: "Use an adjective to describe the subject's state. Use an adverb to describe the action of the verb.", visual: { emoji: '🎭', alt: "Performing arts emoji" }, notes: "State: 'I feel <b>bad</b> about that.' (describes my emotional state). Action: 'He feels the fabric <b>carefully</b>.' (describes HOW he performs the action of feeling)." },
+                        { title: "'Good' vs. 'Well'", text: "'Good' is an adjective. 'Well' is an adverb. The one exception: 'well' can be an adjective meaning 'healthy'.", visual: { emoji: '👍', alt: "Thumbs up emoji" }, notes: "Correct: 'You did a <b>good</b> job.' (adj. describes noun 'job'). Correct: 'You did the job <b>well</b>.' (adv. describes verb 'did'). Exception: 'I don't feel <b>well</b> today.' (adj. means 'healthy')." },
+                        { title: "Flat Adverbs", text: "Some adverbs look exactly like their adjective forms (no '-ly'). Common examples are fast, hard, and late.", visual: { emoji: '🚗', alt: "Car emoji" }, notes: "Adjective: 'It is a <b>fast</b> car.' Adverb: 'She drives <b>fast</b>.' You have to look at what word is being modified to tell the difference." },
+                        { title: "-ly Pitfalls", text: "Adding '-ly' can sometimes change the meaning entirely. For example, 'hard' vs. 'hardly'.", visual: { emoji: '🚧', alt: "Construction barrier emoji" }, notes: "'He works <b>hard</b>.' (He is diligent). 'He <b>hardly</b> works.' (He almost doesn't work at all). Be careful with these pairs!" },
+                        { title: "Comparative Adjectives", text: "Used to compare two things. For short adjectives, add '-er' (faster). For long ones, use 'more' (more beautiful).", visual: { emoji: '🆚', alt: "VS button emoji" }, notes: "Examples: 'This car is <b>faster</b> than that one.' 'This painting is <b>more beautiful</b> than the other.' Don't use both: 'more faster' is incorrect." },
+                        { title: "Superlative Adjectives", text: "Used to compare three or more things. For short adjectives, add '-est' (fastest). For long ones, use 'most' (most beautiful).", visual: { emoji: '🏆', alt: "Trophy emoji" }, notes: "Examples: 'This is the <b>fastest</b> car of all.' 'This is the <b>most beautiful</b> painting in the gallery.'" },
+                        { title: "Comparative/Superlative Adverbs", text: "Adverbs also have comparative and superlative forms. Most '-ly' adverbs use 'more' and 'most'.", visual: { emoji: '📈', alt: "Chart increasing emoji" }, notes: "Examples: 'She ran <b>more quickly</b> than he did.' 'He speaks the <b>most clearly</b> of everyone in the class.' Flat adverbs often use -er/-est: 'He worked <b>harder</b>.'" },
+                        { title: "Intensifiers (Adverbs)", text: "Adverbs like 'very', 'really', 'extremely', and 'quite' are called intensifiers. They modify adjectives or other adverbs to add emphasis.", visual: { emoji: '🔥', alt: "Fire emoji" }, notes: "They answer the question 'To what extent?'. Examples: 'It was a <b>very</b> good movie.' 'She finished <b>incredibly</b> quickly.'" },
+                        { title: "Misplaced Modifiers", text: "A modifier should be placed as close as possible to the word it describes to avoid confusion.", visual: { emoji: '😵', alt: "Dizzy face emoji" }, notes: "Confusing: 'The boy ate the sandwich with a smile.' (Did the sandwich have a smile?). Clear: 'With a smile, the boy ate the sandwich.'" },
+                        { title: "Adjective Order (OSASCOMP)", text: "When using multiple adjectives, they often follow a specific order: Opinion, Size, Age, Shape, Color, Origin, Material, Purpose.", visual: { emoji: '🔢', alt: "Input numbers emoji" }, notes: "Example: 'A <b>beautiful</b> (O) <b>small</b> (S) <b>old</b> (A) <b>Italian</b> (O) <b>sports</b> (P) car.' You don't need to memorize this, but be aware that some orders sound more natural." },
+                        { title: "Other Linking Verbs", text: "Besides verbs of sensation, other verbs like 'remain', 'become', and 'stay' can also be linking verbs followed by adjectives.", visual: { emoji: '➡️', alt: "Right arrow emoji" }, notes: "Examples: 'He remained <b>calm</b>.' 'She became <b>a doctor</b>.' 'Please stay <b>quiet</b>.' The word after the verb describes the subject." },
+                        { title: "Adverbs Modifying Adjectives/Adverbs", text: "This is a key function of adverbs. They can describe another descriptive word.", visual: { emoji: '✨', alt: "Sparkles emoji" }, notes: "Modifying Adjective: 'The dog was <b>ridiculously</b> happy.' ('ridiculously' modifies 'happy'). Modifying Adverb: 'He spoke <b>almost</b> too quietly.' ('almost' modifies 'too')." },
+                        { title: "Common Pitfalls Roundup", text: "A quick review of common errors: mixing up good/well, using '-ly' with linking verbs, and misplacing modifiers.", visual: { emoji: '✔️', alt: "Check mark emoji" }, notes: "1. He did <b>well</b>. 2. The food tastes <b>good</b>. 3. I <b>almost</b> failed the test (not 'I failed the test almost')." },
+                        { title: "Topic Review", text: "You now have the tools to tell adjectives and adverbs apart! Remember to ask what word is being modified.", visual: { emoji: '🧠', alt: "Brain emoji" }, notes: "Adjectives modify nouns/pronouns. Adverbs modify verbs, adjectives, and other adverbs. Practice identifying them in your reading!" }
+                    ]
+                },
+                {
+                    title: "Mastering Punctuation",
+                    slides: [
+                        { title: "Overview of Punctuation", text: "Punctuation marks are the traffic signals of writing. They tell us when to pause, stop, and how to read a sentence's tone.", visual: { emoji: '🚦', alt: "Traffic light emoji" }, notes: "Proper punctuation makes your writing clear and easy to understand. Misusing it can completely change the meaning of a sentence." },
+                        { title: "End Punctuation: . ? !", text: "The period (.) ends a statement. The question mark (?) ends a direct question. The exclamation mark (!) shows strong emotion.", visual: { emoji: '🛑', alt: "Stop sign emoji" }, notes: "Statement: 'The cat is sleeping.' Question: 'Is the cat sleeping?' Emotion: 'The cat is sleeping!'" },
+                        { title: "Comma Rule 1: Items in a Series", text: "Use commas to separate three or more items in a list. The final comma before 'and' or 'or' is called the Oxford comma.", visual: { emoji: '🍎,🍊,🍌', alt: "Apple, orange, banana emojis" }, notes: "Example: 'I bought apples, oranges, and bananas.' The Oxford comma (after 'oranges') is optional but often helps with clarity." },
+                        { title: "Comma Rule 2: Independent Clauses", text: "Use a comma before a coordinating conjunction (FANBOYS) that joins two complete sentences (independent clauses).", visual: { emoji: '🤝', alt: "Handshake emoji" }, notes: "FANBOYS = For, And, Nor, But, Or, Yet, So. Example: 'She wanted to play outside, <b>but</b> it was raining.' Each part could be its own sentence." },
+                        { title: "Comma Rule 3: Introductory Elements", text: "Use a comma after an introductory word, phrase, or clause.", visual: { emoji: '➡️', alt: "Right arrow emoji" }, notes: "Word: '<b>However,</b> he was late.' Phrase: '<b>After the game,</b> we went home.' Clause: '<b>When the bell rang,</b> the students left.'" },
+                        { title: "Comma Rule 4: Non-Essential Info", text: "Use commas to set off information that is extra and not essential to the sentence's main meaning.", visual: { emoji: 'ℹ️', alt: "Information emoji" }, notes: "Example: 'My brother, <b>who lives in Canada,</b> is a teacher.' The main point is that my brother is a teacher; where he lives is extra info." },
+                        { title: "Comma Rule 5: Coordinate Adjectives", text: "Use a comma between two adjectives that describe the same noun if you can switch their order or put 'and' between them.", visual: { emoji: '🎨', alt: "Artist palette emoji" }, notes: "Example: 'It was a long, boring movie.' You can say 'boring, long movie' or 'long and boring movie,' so a comma is needed." },
+                        { title: "Comma Rule 6: Direct Address & More", text: "Use commas to set off the name of a person being spoken to (direct address), interjections, and tag questions.", visual: { emoji: '🗣️', alt: "Speaking head emoji" }, notes: "Direct Address: '<b>Sarah,</b> can you pass the salt?' Interjection: '<b>Wow,</b> that's amazing.' Tag Question: 'It's cold, <b>isn't it?</b>'" },
+                        { title: "Semicolon Rule 1: Joining Clauses", text: "Use a semicolon (;) to join two closely related independent clauses. It's like a 'super comma'.", visual: { emoji: '🔗', alt: "Link emoji" }, notes: "Example: 'She is a talented musician; she plays the piano and violin.' The two ideas are strongly connected, so a semicolon works well." },
+                        { title: "Semicolon Rule 2: Complex Series", text: "Use a semicolon to separate items in a list when the items themselves contain commas.", visual: { emoji: '🏙️,', alt: "Cityscape emoji with comma" }, notes: "Example: 'We visited Paris, France; Rome, Italy; and London, England.' The semicolons make the list much easier to read." },
+                        { title: "The Colon: Introducing Things", text: "Use a colon (:) after a complete sentence to introduce a list, an explanation, or a quotation.", visual: { emoji: '👇', alt: "Backhand index pointing down emoji" }, notes: "A colon says, 'Here comes something important!' Example: 'I need three items: butter, sugar, and flour.' The part before the colon must be a full sentence." },
+                        { title: "Dashes vs. Parentheses", text: "An em dash (—) adds emphasis to an interruption. Parentheses ( ) de-emphasize extra information.", visual: { emoji: '↔️', alt: "Left-right arrow emoji" }, notes: "Dash for drama: 'She finally arrived—two hours late.' Parentheses for a side note: 'She finally arrived (after getting stuck in traffic).'" },
+                        { title: "The Hyphen", text: "Use a hyphen (-) to join words into a single concept, like in a compound adjective before a noun.", visual: { emoji: '➖', alt: "Minus emoji" }, notes: "Example: 'She is a <b>well-known</b> author.' The hyphen connects 'well' and 'known' to show they work together to describe 'author'." },
+                        { title: "Quotation Marks", text: "Use quotation marks (\" \") to show someone's exact words. In American English, periods and commas always go inside.", visual: { emoji: '💬', alt: "Speech balloon emoji" }, notes: "Example: 'I'm tired,' she said. Notice the comma is inside the quotation marks. This is a key rule to remember." },
+                        { title: "Apostrophe for Possession", text: "Use an apostrophe (') to show ownership. For singular nouns, add 's. For plural nouns ending in s, just add an apostrophe.", visual: { emoji: '🔑', alt: "Key emoji" }, notes: "Singular: 'the <b>dog's</b> bone' (one dog). Plural: 'the <b>dogs'</b> bones' (many dogs). Irregular Plural: 'the <b>children's</b> toys'." },
+                        { title: "Apostrophe for Contractions", text: "Use an apostrophe to show where letters have been omitted in a contraction.", visual: { emoji: '✂️', alt: "Scissors emoji" }, notes: "Examples: 'it is' becomes <b>it's</b>. 'you are' becomes <b>you're</b>. 'do not' becomes <b>don't</b>. The apostrophe fills the gap of the missing letters." },
+                        { title: "Dialogue Basics", text: "When writing dialogue, start a new paragraph every time the speaker changes. This keeps conversations clear.", visual: { emoji: '👥', alt: "Busts in silhouette emoji" }, notes: "'Hello,' said Mark. \n'Hi there,' replied Susan. \nThis formatting makes it easy to follow who is speaking." },
+                        { title: "Punctuation with Titles", text: "Use quotation marks for shorter works like poems and articles. Use italics or underlining for longer works like books and movies.", visual: { emoji: '📚', alt: "Books emoji" }, notes: "Example: I read the poem \"The Raven\" from the book <em>Tales of Mystery</em>." },
+                        { title: "British vs. American Styles", text: "There are minor differences. For example, British English often places punctuation outside of quotation marks.", visual: { emoji: '🇬🇧🆚🇺🇸', alt: "UK and US flags" }, notes: "American: 'Hello.' British: 'Hello'. This lesson focuses on American English rules, which are most common in North America." },
+                        { title: "Topic Review", text: "Punctuation clarifies meaning. Mastering the comma, semicolon, and apostrophe will greatly improve your writing.", visual: { emoji: '✍️', alt: "Writing hand emoji" }, notes: "When in doubt, read the sentence aloud. Where you naturally pause is often where a comma or period should go." }
+                    ]
+                },
+                {
+                    title: "Prepositions & Conjunctions",
+                    slides: [
+                        { title: "Overview & Roles", text: "Prepositions and Conjunctions are the glue of sentences. Prepositions show relationships, and conjunctions connect ideas.", visual: { emoji: '🔗', alt: "Link emoji" }, notes: "Think of prepositions as location/time words (in, on, at) and conjunctions as joining words (and, but, or)." },
+                        { title: "What is a Preposition?", text: "A preposition shows the relationship between a noun/pronoun (its object) and another word. It often indicates location or time.", visual: { emoji: '📍', alt: "Round pushpin emoji" }, notes: "Example: 'The book is <b>on</b> the table.' The preposition 'on' shows the relationship between 'book' and 'table'." },
+                        { title: "Prepositional Phrases", text: "A prepositional phrase starts with a preposition and ends with its object. Example: 'under the bridge'.", visual: { emoji: '🌉', alt: "Bridge at night emoji" }, notes: "In the sentence 'The troll lives <b>under the bridge</b>,' the entire phrase acts as an adverb, telling us WHERE the troll lives." },
+                        { title: "Prepositions of Time", text: "Common prepositions of time include 'in', 'on', 'at', 'before', and 'after'.", visual: { emoji: '⏰', alt: "Alarm clock emoji" }, notes: "Use 'in' for longer periods (<b>in</b> May, <b>in</b> 2025), 'on' for specific days (<b>on</b> Monday), and 'at' for specific times (<b>at</b> 3:00 PM)." },
+                        { title: "Prepositions of Place", text: "Common prepositions of place include 'under', 'over', 'in', 'on', and 'beside'.", visual: { emoji: '🏠', alt: "House emoji" }, notes: "These words help us visualize the scene. 'The cat is <b>on</b> the roof.' 'The dog is <b>in</b> the house.'" },
+                        { title: "'Between' vs. 'Among'", text: "Use 'between' for two items. Use 'among' for three or more items.", visual: { emoji: '✌️', alt: "Victory hand emoji" }, notes: "Correct: 'The secret is <b>between</b> you and me.' (two people). Correct: 'The friends shared the pizza <b>among</b> themselves.' (more than two people)." },
+                        { title: "What is a Conjunction?", text: "A conjunction is a joining word. It connects words, phrases, and clauses.", visual: { emoji: '➕', alt: "Plus emoji" }, notes: "Conjunctions are essential for creating complex and interesting sentences instead of just short, simple ones." },
+                        { title: "Coordinating Conjunctions (FANBOYS)", text: "These connect two equal grammatical elements. Remember them with FANBOYS: For, And, Nor, But, Or, Yet, So.", visual: { emoji: '👏', alt: "Clapping hands emoji" }, notes: "Example: 'I wanted to go, <b>but</b> I was too tired.' It connects two complete sentences." },
+                        { title: "Subordinating Conjunctions", text: "These introduce a dependent clause (a clause that can't stand alone) and connect it to a main clause.", visual: { emoji: '↘️', alt: "Down-right arrow emoji" }, notes: "Common ones: because, since, although, while, if. Example: '<b>Because it was cold,</b> I wore a jacket.' The first part depends on the second." },
+                        { title: "Correlative Conjunctions", text: "These are pairs of conjunctions that work together, like 'either/or', 'neither/nor', and 'not only/but also'.", visual: { emoji: '👯', alt: "People with bunny ears emoji" }, notes: "Example: 'You can have <b>either</b> cake <b>or</b> ice cream.' They require parallel structure, meaning the grammar form after each part must match." },
+                        { title: "Parallel Structure", text: "With correlative conjunctions, the items being joined must be in the same grammatical form.", visual: { emoji: '⚖️', alt: "Balance scale emoji" }, notes: "Incorrect: 'He likes <b>not only</b> swimming <b>but also</b> to run.' Correct: 'He likes <b>not only</b> swimming <b>but also</b> running.' (Both are -ing words)." },
+                        { title: "Fixing Run-On Sentences", text: "A run-on sentence joins two independent clauses with no punctuation or conjunction. Fix it with a period, semicolon, or a comma + FANBOYS.", visual: { emoji: '🏃‍♂️', alt: "Man running emoji" }, notes: "Run-on: 'I am tired I want to go home.' Fix: 'I am tired, so I want to go home.'" },
+                        { title: "Fixing Comma Splices", text: "A comma splice incorrectly joins two independent clauses with only a comma. The fixes are the same as for run-on sentences.", visual: { emoji: '🩹', alt: "Adhesive bandage emoji" }, notes: "Comma Splice: 'I am tired, I want to go home.' Fix: 'I am tired; I want to go home.'" },
+                        { title: "Complex vs. Compound Sentences", text: "A compound sentence has two independent clauses (joined by FANBOYS). A complex sentence has one independent and one dependent clause (joined by a subordinating conjunction).", visual: { emoji: '🧱', alt: "Brick emoji" }, notes: "Compound: 'I called, <b>and</b> he answered.' Complex: 'He answered <b>when</b> I called.'" },
+                        { title: "Conjunctive Adverbs", text: "Words like 'however', 'therefore', and 'moreover' are adverbs that connect ideas. They usually require a semicolon before them and a comma after.", visual: { emoji: '🧐', alt: "Face with monocle emoji" }, notes: "Example: 'I studied for the test; <b>however,</b> I still found it difficult.'" },
+                        { title: "Ending with a Preposition", text: "The old rule about not ending a sentence with a preposition is now considered outdated. It is often acceptable.", visual: { emoji: '✅', alt: "Check mark button emoji" }, notes: "Perfectly fine: 'What are you looking <b>at</b>?' The more formal version, '<b>At</b> what are you looking?' can sound unnatural in conversation." },
+                        { title: "Idiomatic Pairs", text: "Some verbs and adjectives are almost always followed by a specific preposition. This is called an idiom.", visual: { emoji: '🤝', alt: "Handshake emoji" }, notes: "Examples: 'afraid <b>of</b>', 'depend <b>on</b>', 'interested <b>in</b>'. You learn these through practice and exposure to the language." },
+                        { title: "Common Errors", text: "Common mistakes include 'into' vs. 'in to' and 'toward' vs. 'towards'.", visual: { emoji: '❌', alt: "Cross mark emoji" }, notes: "'Into' implies movement inside: 'He walked <b>into</b> the room.' 'In to' is just the adverb 'in' followed by 'to': 'He turned his paper <b>in to</b> the teacher.' 'Toward' and 'towards' are interchangeable." },
+                        { title: "Summary Table", text: "Prepositions show relationships and create phrases. Conjunctions connect words, phrases, and clauses.", visual: { emoji: '📊', alt: "Bar chart emoji" }, notes: "Preposition: <b>under</b> the sea. Conjunction: sun <b>and</b> moon. One shows relation, the other joins equals." },
+                        { title: "Topic Review", text: "Understanding these 'connector' and 'relationship' words is key to building better, more sophisticated sentences.", visual: { emoji: '🧩', alt: "Jigsaw puzzle piece emoji" }, notes: "Practice identifying these words in sentences. Are they joining ideas or showing a relationship in time or space?" }
+                    ]
+                },
+                {
+                    title: "Interjections",
+                    slides: [
+                        { title: "What are Interjections?", text: "Interjections are words or short phrases that express sudden emotion or feeling. They are grammatically independent of the sentence.", visual: { emoji: '😮', alt: "Face with open mouth emoji" }, notes: "Examples: 'Wow!', 'Ouch!', 'Oh no!'. They are like small outbursts in our speech and writing." },
+                        { title: "Grammatical Independence", text: "You can remove an interjection from a sentence, and the sentence will still make perfect grammatical sense.", visual: { emoji: '✂️', alt: "Scissors emoji" }, notes: "Sentence: '<b>Wow!</b> That car is fast.' Without interjection: 'That car is fast.' The core meaning remains unchanged." },
+                        { title: "Punctuation: Strong Emotion", text: "For strong emotions, use an exclamation mark (!) after the interjection. The next word starts with a capital letter.", visual: { emoji: '❗', alt: "Exclamation mark emoji" }, notes: "Example: '<b>Ouch!</b> That hurt.' The exclamation mark conveys a strong, sudden feeling of pain." },
+                        { title: "Punctuation: Mild Emotion", text: "For milder emotions or pauses, use a comma (,) after the interjection. The next word starts with a lowercase letter.", visual: { emoji: '💬', alt: "Speech balloon emoji" }, notes: "Example: '<b>Well,</b> I'm not sure about that.' The comma indicates a slight pause or less intense emotion." },
+                        { title: "Expressing Joy", text: "Interjections like 'Wow!', 'Hooray!', 'Yippee!', and 'Awesome!' are used to express happiness and excitement.", visual: { emoji: '🎉', alt: "Party popper emoji" }, notes: "'<b>Hooray!</b> We won the game!' These words add a burst of positive energy to your writing." },
+                        { title: "Expressing Surprise", text: "To show surprise, you can use interjections like 'Oh!', 'Gosh!', 'Whoa!', and 'Goodness!'.", visual: { emoji: '😲', alt: "Astonished face emoji" }, notes: "'<b>Gosh,</b> I didn't know that.' These show that something was unexpected." },
+                        { title: "Expressing Pain or Displeasure", text: "Interjections for pain include 'Ouch!' and 'Ow!'. For displeasure or disgust, you might use 'Ugh!' or 'Yuck!'.", visual: { emoji: '😫', alt: "Tired face emoji" }, notes: "'<b>Ouch!</b> I stubbed my toe.' '<b>Ugh,</b> it's raining again.'" },
+                        { title: "Expressing Hesitation", text: "When you're thinking or unsure, you might use interjections like 'Um...', 'Er...', or 'Hmm...'.", visual: { emoji: '🤔', alt: "Thinking face emoji" }, notes: "These are very common in speech. '<b>Um,</b> I think the answer is five.' In formal writing, it's better to avoid these." },
+                        { title: "Placement in Sentences", text: "Interjections usually come at the beginning of a sentence, but they can appear in the middle or at the end.", visual: { emoji: '📍', alt: "Round pushpin emoji" }, notes: "Beginning: '<b>Aha!</b> I found it.' Middle: 'So, <b>aha,</b> that's the answer.' End: 'So that's the answer, <b>aha.</b>'" },
+                        { title: "Tone and Context", text: "The interjection you choose greatly affects the tone. 'Oh no!' is very different from 'Oops!'.", visual: { emoji: '🎭', alt: "Performing arts emoji" }, notes: "'Oh no!' suggests a serious problem. 'Oops!' suggests a minor mistake. Context is everything." },
+                        { title: "Use in Formal Writing", text: "In formal writing, like essays and reports, interjections should be used very rarely, if at all. They are too informal.", visual: { emoji: '👔', alt: "Necktie emoji" }, notes: "Instead of 'Wow, the results were surprising,' you would write, 'The results were surprising.'" },
+                        { title: "Use in Creative Writing", text: "In stories and dialogue, interjections are excellent tools to make characters sound realistic and to show their emotions.", visual: { emoji: '✍️', alt: "Writing hand emoji" }, notes: "A character shouting 'Stop!' is much more immediate and emotional than writing 'He told the other character to stop.'" },
+                        { title: "Interjections vs. Fillers", text: "'Um' and 'er' are classic interjections, but they also act as 'filler words' in speech while we think of what to say next.", visual: { emoji: '🗣️', alt: "Speaking head emoji" }, notes: "While they are a natural part of speaking, try to minimize them in formal presentations and writing for a more confident tone." },
+                        { title: "Tone Shift with Punctuation", text: "The same interjection can have different meanings based on punctuation. Consider 'Oh.' vs. 'Oh!' vs. 'Oh?'.", visual: { emoji: '❔', alt: "Question mark emoji" }, notes: "'Oh.' (realization). 'Oh!' (surprise). 'Oh?' (confusion or question). The punctuation is a guide for the reader's tone." },
+                        { title: "Common Classroom Interjections", text: "You'll often hear interjections like 'Aha!' (when you understand something) or 'Phew!' (when you are relieved).", visual: { emoji: '🏫', alt: "School emoji" }, notes: "'<b>Aha!</b> I finally get it.' '<b>Phew!</b> I'm glad that test is over.'" },
+                        { title: "Approval and Agreement", text: "Interjections can also show that you agree or approve of something. Examples include 'Bravo!', 'Well done!', and 'Exactly!'.", visual: { emoji: '👍', alt: "Thumbs up emoji" }, notes: "'<b>Bravo!</b> That was an amazing performance.' These are positive and encouraging." },
+                        { title: "Dangers of Overuse", text: "Using too many interjections can make your writing sound childish or unprofessional. Use them for impact, not as a habit.", visual: { emoji: '🚧', alt: "Construction barrier emoji" }, notes: "Think of them like spices in cooking. A little bit adds flavor, but too much can ruin the dish." },
+                        { title: "Interjections in Media", text: "You see interjections all the time in comics ('POW!', 'BAM!'), advertisements, and social media. They are designed to grab attention quickly.", visual: { emoji: '💥', alt: "Collision emoji" }, notes: "These onomatopoeic interjections imitate sounds and are a powerful visual and literary tool." },
+                        { title: "Replacing with Stronger Words", text: "Sometimes, instead of an interjection, you can use a stronger verb or adjective to convey emotion more formally.", visual: { emoji: '💪', alt: "Flexed biceps emoji" }, notes: "Informal: '<b>Wow!</b> The view is beautiful.' More formal: 'The view is breathtaking.'" },
+                        { title: "Topic Review", text: "Interjections are short, emotional words that are separate from a sentence's grammar. Use them wisely to add voice and personality to your writing!", visual: { emoji: '🎯', alt: "Direct hit emoji" }, notes: "Remember the punctuation rule: exclamation mark for strong emotion, comma for mild emotion." }
+                    ]
+                }
+            ],
+            references: [
+                { title: "Purdue OWL: Grammar", url: "https://owl.purdue.edu/owl/general_writing/grammar/index.html" },
+                { title: "Cambridge Dictionary: Grammar", url: "https://dictionary.cambridge.org/grammar/british-grammar/" },
+                { title: "Oxford Learner's Dictionaries: Practical English Usage", url: "https://www.oxfordlearnersdictionaries.com/grammar/practical-english-usage" },
+                { title: "The Chicago Manual of Style Online", url: "https://www.chicagomanualofstyle.org/home.html" },
+                { title: "British Council: Learn English Grammar", url: "https://learnenglish.britishcouncil.org/grammar" },
+                { title: "Grammarly Handbook", url: "https://www.grammarly.com/blog/handbook/" },
+                { title: "Merriam-Webster: Grammar Rules", url: "https://www.merriam-webster.com/grammar" },
+                { title: "English Grammar Today (Cambridge)", url: "https://dictionary.cambridge.org/grammar/english-grammar-today/" }
+            ]
+        };
+    }
+
+    function getQuizData() {
+        return {
+            topics: [
+                {
+                    id: "adjectives_adverbs",
+                    title: "Adjectives vs Adverbs",
+                    questions: [
+                        // Knowledge
+                        { type: 'mcq', question: "An adverb can modify all of the following EXCEPT:", options: ["A verb", "An adjective", "A noun", "Another adverb"], answer: "A noun", explanation: "Only adjectives modify nouns and pronouns." },
+                        { type: 'mcq', question: "Which question does an adjective typically answer?", options: ["How?", "When?", "Where?", "What kind?"], answer: "What kind?", explanation: "Adjectives answer 'What kind?', 'How many?', 'Which one?', or 'Whose?'." },
+                        { type: "mcq", question: "In the sentence 'She seems tired,' the word 'tired' is a(n):", options: ["Adjective", "Adverb", "Noun", "Verb"], answer: "Adjective", explanation: "'Seems' is a linking verb, so it is followed by an adjective that describes the subject 'She'." },
+                        { type: "mcq", question: "The word 'well' can be used as an adjective to mean...", options: ["Good", "Quickly", "Healthy", "Careful"], answer: "Healthy", explanation: "This is the main exception to the 'good vs. well' rule. 'I feel well' means 'I feel healthy'." },
+                        { type: "mcq", question: "A 'flat adverb' is an adverb that...", options: ["Is always used in formal writing", "Has the same form as its adjective", "Always ends in -ly", "Modifies a noun"], answer: "Has the same form as its adjective", explanation: "Examples include 'fast', 'hard', and 'late'." },
+                        // True/False
+                        { type: "tf", question: "The word 'good' is the adverb form of 'well'.", options: ["True", "False", "Partially True", "Partially False"], answer: "False", explanation: "'Good' is an adjective, and 'well' is its corresponding adverb." },
+                        { type: "tf", question: "After a verb of sensation like 'taste' or 'smell', you must always use an adjective.", options: ["True", "False", "Partially True", "Partially False"], answer: "False", explanation: "You use an adjective to describe the subject's state ('The soup tastes good'), but an adverb to describe the action ('The chef tastes the soup carefully')." },
+                        { type: "tf", question: "The word 'hardly' means the same thing as the adverb 'hard'.", options: ["True", "False", "Partially True", "Partially False"], answer: "False", explanation: "'Hard' means with great effort, while 'hardly' means 'almost not at all'." },
+                        { type: "tf", question: "An adverb can modify another adverb.", options: ["True", "False", "Partially True", "Partially False"], answer: "True", explanation: "For example, in 'She ran very quickly,' the adverb 'very' modifies the adverb 'quickly'." },
+                        { type: "tf", question: "The comparative form of the adjective 'bad' is 'badder'.", options: ["True", "False", "Partially True", "Partially False"], answer: "False", explanation: "'Bad' is an irregular adjective; its comparative form is 'worse'." },
+                        // Matching
+                        { type: 'matching', question: "Match the underlined word to the part of speech it modifies.", premises: ["The <b>quick</b> fox", "Ran <b>quickly</b>", "<b>Very</b> quick", "Ran <b>very</b> quickly", "She is <b>happy</b>"], options: ["Noun (fox)", "Verb (Ran)", "Adjective (quick)", "Adverb (quickly)", "Pronoun (She)"], answers: ["Noun (fox)", "Verb (Ran)", "Adjective (quick)", "Adverb (quickly)", "Pronoun (She)"], explanation: "This exercise checks your ability to see the connection between a modifier and the word it describes." },
+                        { type: 'matching', question: "Match the adjective to its corresponding adverb.", premises: ["Slow", "Careful", "Good", "Easy", "Happy"], options: ["Well", "Happily", "Slowly", "Easily", "Carefully"], answers: ["Slowly", "Carefully", "Well", "Easily", "Happily"], explanation: "Most adverbs are formed by adding -ly, but some, like 'good' -> 'well', are irregular." },
+                        { type: 'matching', question: "Match the sentence to the type of modifier used.", premises: ["A <b>fast</b> car.", "Drive <b>fast</b>.", "The test was <b>hard</b>.", "She works <b>hard</b>.", "An <b>early</b> bird."], options: ["Flat Adverb", "Adjective", "Flat Adverb", "Adjective", "Adjective"], answers: ["Adjective", "Flat Adverb", "Adjective", "Flat Adverb", "Adjective"], explanation: "Flat adverbs have the same form as adjectives; context determines their function." },
+                        { type: 'matching', question: "Match the question to the type of modifier that answers it.", premises: ["How?", "What kind?", "When?", "How many?", "Where?"], options: ["Adverb", "Adjective", "Adverb", "Adjective", "Adverb"], answers: ["Adverb", "Adjective", "Adverb", "Adjective", "Adverb"], explanation: "Adjectives describe 'what/how many/which,' while adverbs describe 'how/when/where'." },
+                        { type: 'matching', question: "Match the verb to the correct modifier that follows it.", premises: ["The music sounds...", "He drives...", "The flowers smell...", "She seems...", "He sings..."], options: ["beautiful", "beautifully", "sweet", "sweetly", "well"], answers: ["beautiful", "beautifully", "sweet", "sweetly", "well"], explanation: "Linking verbs (sound, smell, seem) are followed by adjectives describing the subject. Action verbs (drives, sings) are followed by adverbs describing the action." },
+                        // Analytical
+                        { type: "mcq", question: "Choose the sentence with the correct modifier: 'The student felt ______ about her test score.'", options: ["bad", "badly"], answer: "bad", explanation: "'Felt' is a linking verb here, describing the student's emotional state, so the adjective 'bad' is correct." },
+                        { type: "mcq", question: "Which sentence is correct?", options: ["He is a real good singer.", "He is a really good singer."], answer: "He is a really good singer.", explanation: "The adverb 'really' is needed to modify the adjective 'good'. 'Real' is an adjective and cannot modify another adjective." },
+                        { type: "mcq", question: "Identify the correct sentence: 'I did ______ on my homework.'", options: ["good", "well"], answer: "well", explanation: "The adverb 'well' is needed to describe how you performed the action (verb) 'did'." },
+                        { type: "mcq", question: "Which sentence has a misplaced modifier?", options: ["Running quickly, I caught the bus.", "I saw a bird flying to its nest with my binoculars.", "The dog with the fluffy tail barked loudly."], answer: "I saw a bird flying to its nest with my binoculars.", explanation: "This sentence implies the nest had binoculars. It should be 'With my binoculars, I saw a bird flying to its nest.'" },
+                        { type: "mcq", question: "The athlete runs ______ and jumps ______. (Fill in the blanks)", options: ["fast, high", "fastly, high", "fast, highly", "fastly, highly"], answer: "fast, high", explanation: "'Fast' and 'high' are both flat adverbs, meaning they don't take an -ly ending when used as adverbs." }
+                    ]
+                },
+                {
+                    id: "mastering_punctuation",
+                    title: "Mastering Punctuation",
+                    questions: [
+                        // Knowledge
+                        { type: 'mcq', question: "Which punctuation mark is used to join two closely related independent clauses without a conjunction?", options: ["Comma", "Colon", "Semicolon", "Dash"], answer: "Semicolon", explanation: "A semicolon provides a stronger connection than a comma but is weaker than a period." },
+                        { type: 'mcq', question: "In American English, which punctuation marks ALWAYS go inside closing quotation marks?", options: ["Commas and Periods", "Colons and Semicolons", "Question Marks and Exclamation Marks", "All of the above"], answer: "Commas and Periods", explanation: "This is a firm rule in American English style." },
+                        { type: 'mcq', question: "A colon (:) is correctly used after a(n)...", options: ["Incomplete thought", "Complete sentence", "Single word", "Question"], answer: "Complete sentence", explanation: "The clause preceding a colon must be able to stand on its own as a sentence." },
+                        { type: 'mcq', question: "The acronym FANBOYS helps you remember which words?", options: ["Subordinating Conjunctions", "Prepositions", "Coordinating Conjunctions", "Interjections"], answer: "Coordinating Conjunctions", explanation: "For, And, Nor, But, Or, Yet, So." },
+                        { type: 'mcq', question: "An apostrophe is used for contractions and...", options: ["Plurals", "Possession", "Lists", "Emphasis"], answer: "Possession", explanation: "Its two main jobs are showing ownership (the dog's toy) and showing omitted letters (it's)." },
+                        // True/False
+                        { type: "tf", question: "It is always incorrect to end a sentence with a preposition.", options: ["True", "False", "Partially True", "Partially False"], answer: "False", explanation: "This is an outdated rule. It is often more natural to end a sentence with a preposition." },
+                        { type: "tf", question: "A comma splice is a grammatical error where two independent clauses are joined with only a comma.", options: ["True", "False", "Partially True", "Partially False"], answer: "True", explanation: "To fix a comma splice, you can use a period, a semicolon, or add a coordinating conjunction." },
+                        { type: "tf", question: "The word 'its' shows possession, while 'it's' is a contraction for 'it is'.", options: ["True", "False", "Partially True", "Partially False"], answer: "True", explanation: "This is one of the most common punctuation errors. 'The dog wagged its tail.' 'It's a sunny day.'" },
+                        { type: "tf", question: "The Oxford comma (the final comma in a list) is required in all forms of writing.", options: ["True", "False", "Partially True", "Partially False"], answer: "False", explanation: "It is a style choice. While many style guides recommend it for clarity, some, especially in journalism, omit it." },
+                        { type: "tf", question: "A question mark can go outside a closing quotation mark.", options: ["True", "False", "Partially True", "Partially False"], answer: "True", explanation: "It goes outside if the entire sentence is a question, but the quoted part is not. Example: Did she really say 'I'm fine'?" },
+                        // Matching
+                        { type: 'matching', question: "Match the punctuation mark to its primary function.", premises: [", (Comma)", "; (Semicolon)", ": (Colon)", "' (Apostrophe)", "— (Em Dash)"], options: ["Shows possession or contraction", "Introduces a list or explanation", "Separates items or clauses", "Creates an emphatic interruption", "Joins two related independent clauses"], answers: ["Separates items or clauses", "Joins two related independent clauses", "Introduces a list or explanation", "Shows possession or contraction", "Creates an emphatic interruption"], explanation: "Each punctuation mark has a distinct role in structuring sentences." },
+                        { type: 'matching', question: "Match the sentence to the comma rule it demonstrates.", premises: ["When I arrived, the party was over.", "My friend, who is a doctor, is here.", "I need bread, milk, and eggs.", "It was a long, difficult test.", "She is smart, but she is lazy."], options: ["Items in a series", "Introductory element", "Non-essential clause", "Coordinating conjunction", "Coordinate adjectives"], answers: ["Introductory element", "Non-essential clause", "Items in a series", "Coordinate adjectives", "Coordinating conjunction"], explanation: "Commas have many jobs; recognizing the context is key to using them correctly." },
+                        { type: 'matching', question: "Match the possessive form to its owner.", premises: ["The dog's toy", "The dogs' toy", "The children's room", "James's book", "Its color"], options: ["Belongs to multiple dogs", "Belongs to one dog", "Belongs to multiple children", "Belongs to James", "Possessive pronoun (no apostrophe)"], answers: ["Belongs to one dog", "Belongs to multiple dogs", "Belongs to multiple children", "Belongs to James", "Possessive pronoun (no apostrophe)"], explanation: "The placement of the apostrophe depends on whether the noun is singular, plural, or an irregular plural." },
+                        { type: 'matching', question: "Match the punctuation to the type of sentence.", premises: ["Are you going?", "I am going.", "We won!", "Stop.", "What a day!"], options: ["Declarative", "Interrogative", "Imperative", "Exclamatory", "Exclamatory"], answers: ["Interrogative", "Declarative", "Exclamatory", "Imperative", "Exclamatory"], explanation: "The end punctuation mark is determined by the sentence's purpose: to ask, state, command, or exclaim." },
+                        { type: 'matching', question: "Match the quoted sentence to the rule it follows.", premises: ["She asked, 'Are you okay?'", "Did he say 'I'm leaving'?", "He yelled, 'Watch out!'", "'I'm tired,' she said.", "The poem is titled 'The Raven.'"], options: ["Period inside", "Question mark inside (part of quote)", "Exclamation mark inside (part of quote)", "Question mark outside (not part of quote)", "Period inside (title is not a full sentence)"], answers: ["Question mark inside (part of quote)", "Question mark outside (not part of quote)", "Exclamation mark inside (part of quote)", "Period inside", "Period inside (title is not a full sentence)"], explanation: "The placement of punctuation with quotation marks follows specific rules in American English." },
+                        // Analytical
+                        { type: "mcq", question: "Which sentence is correctly punctuated?", options: ["Lets eat Grandma.", "Let's eat, Grandma."], answer: "Let's eat, Grandma.", explanation: "The apostrophe forms the contraction 'Let's,' and the comma in direct address saves Grandma's life!" },
+                        { type: "mcq", question: "I visited three cities: Paris, France, Rome, Italy, and London, England. What punctuation would make this list clearer?", options: ["Commas", "Semicolons", "Periods", "Dashes"], answer: "Semicolons", explanation: "When items in a series already contain commas, use semicolons to separate the main items: Paris, France; Rome, Italy; and London, England." },
+                        { type: "mcq", question: "Which sentence correctly uses a colon?", options: ["I need: apples, oranges, and pears.", "My favorite animals are: cats, dogs, and birds.", "There is one thing I need for the trip: a good book."], answer: "There is one thing I need for the trip: a good book.", explanation: "A colon must follow a complete sentence. 'There is one thing I need for the trip' is a complete sentence." },
+                        { type: "mcq", question: "The car ____ shiny paint is new. (Fill in the blank)", options: ["whos'", "whose", "who's"], answer: "whose", explanation: "'Whose' is the possessive pronoun. 'Who's' is a contraction for 'who is'." },
+                        { type: "mcq", question: "This is a _______. (Fill in the blank with the correct compound adjective)", options: ["well written essay", "well-written essay"], answer: "well-written essay", explanation: "When a compound modifier like 'well-written' comes before the noun it describes ('essay'), it should be hyphenated." }
+                    ]
+                },
+                {
+                    id: "prepositions_conjunctions",
+                    title: "Prepositions & Conjunctions",
+                    questions: [
+                        // Knowledge
+                        { type: 'mcq', question: "Which of the following is a coordinating conjunction?", options: ["Because", "Although", "Yet", "Under"], answer: "Yet", explanation: "'Yet' is one of the seven FANBOYS (For, And, Nor, But, Or, Yet, So)." },
+                        { type: 'mcq', question: "A prepositional phrase always begins with a preposition and ends with a(n)...", options: ["Verb", "Object (noun or pronoun)", "Adjective", "Conjunction"], answer: "Object (noun or pronoun)", explanation: "For example, in 'on the table,' 'table' is the object of the preposition 'on'." },
+                        { type: 'mcq', question: "Which type of conjunction introduces a dependent clause?", options: ["Coordinating", "Subordinating", "Correlative", "Transitional"], answer: "Subordinating", explanation: "Words like 'because', 'if', and 'when' make a clause dependent on the main clause." },
+                        { type: 'mcq', question: "Which of these is a pair of correlative conjunctions?", options: ["And / But", "Before / After", "Either / Or", "In / On"], answer: "Either / Or", explanation: "Correlative conjunctions always work in pairs to connect balanced ideas." },
+                        { type: 'mcq', question: "The word 'among' should be used when referring to...", options: ["Two items only", "Three or more items", "A specific time", "A direction of movement"], answer: "Three or more items", explanation: "For two items, you should use the preposition 'between'." },
+                        // True/False
+                        { type: "tf", question: "A compound sentence is made of one independent clause and one dependent clause.", options: ["True", "False", "Partially True", "Partially False"], answer: "False", explanation: "That describes a complex sentence. A compound sentence is made of two or more independent clauses." },
+                        { type: "tf", question: "Correlative conjunctions require parallel structure.", options: ["True", "False", "Partially True", "Partially False"], answer: "True", explanation: "The grammatical form following each part of the conjunction pair must be the same (e.g., noun with noun, verb with verb)." },
+                        { type: "tf", question: "The word 'for' can be used as both a preposition and a coordinating conjunction.", options: ["True", "False", "Partially True", "Partially False"], answer: "True", explanation: "Preposition: 'This gift is for you.' Conjunction: 'I went home, for I was tired.'" },
+                        { type: "tf", question: "A comma splice can be fixed by adding a subordinating conjunction.", options: ["True", "False", "Partially True", "Partially False"], answer: "True", explanation: "Comma splice: 'It was raining, we stayed inside.' Fix: 'Because it was raining, we stayed inside.'" },
+                        { type: "tf", question: "The object of a preposition must always be a single noun.", options: ["True", "False", "Partially True", "Partially False"], answer: "False", explanation: "The object can be a noun, a pronoun ('to him'), or even an entire clause in some cases ('about what he said')." },
+                        // Matching
+                        { type: 'matching', question: "Match the word to its function in the sentence.", premises: ["I will go <b>if</b> you go.", "I will go, <b>but</b> you must wait.", "I will go <b>with</b> you.", "<b>Either</b> you go <b>or</b> I will.", "I will go <b>after</b> the movie."], options: ["Coordinating Conjunction", "Subordinating Conjunction", "Correlative Conjunction", "Preposition", "Preposition"], answers: ["Subordinating Conjunction", "Coordinating Conjunction", "Preposition", "Correlative Conjunction", "Preposition"], explanation: "Understanding the role of these small words is key to sentence structure." },
+                        { type: 'matching', question: "Match the FANBOYS conjunction to its general meaning.", premises: ["For", "And", "But", "Or", "So"], options: ["Shows a choice", "Shows a result", "Shows a reason (like 'because')", "Shows addition", "Shows a contrast"], answers: ["Shows a reason (like 'because')", "Shows addition", "Shows a contrast", "Shows a choice", "Shows a result"], explanation: "Each coordinating conjunction has a specific logical function." },
+                        { type: 'matching', question: "Match the preposition to its category.", premises: ["On (Monday)", "In (the box)", "Toward (the school)", "During (the game)", "Beside (the tree)"], options: ["Place", "Time", "Direction", "Place", "Time"], answers: ["Time", "Place", "Direction", "Time", "Place"], explanation: "Prepositions can be categorized by the type of relationship they show." },
+                        { type: 'matching', question: "Match the first part of the correlative conjunction to its second part.", premises: ["Not only", "Neither", "Both", "Whether", "Either"], options: ["and", "or", "nor", "but also", "or"], answers: ["but also", "nor", "and", "or", "or"], explanation: "Correlative conjunctions are fixed pairs that must be used together." },
+                        { type: 'matching', question: "Match the sentence error to its name.", premises: ["I like cake, I don't like ice cream.", "I like cake I don't like ice cream.", "He is good at to swim and running.", "The choice is between the three of us.", "He walked in the room."], options: ["Run-on Sentence", "Comma Splice", "Faulty Parallelism", "Incorrect Preposition Choice", "Incorrect Preposition Choice"], answers: ["Comma Splice", "Run-on Sentence", "Faulty Parallelism", "Incorrect Preposition Choice", "Incorrect Preposition Choice"], explanation: "Identifying the specific type of error is the first step to fixing it." },
+                        // Analytical
+                        { type: "mcq", question: "The decision is ______ the two candidates.", options: ["among", "between"], answer: "between", explanation: "'Between' is used for two items, while 'among' is used for three or more." },
+                        { type: "mcq", question: "Which sentence has correct parallel structure?", options: ["She likes to read, to write, and playing games.", "She likes reading, writing, and playing games."], answer: "She likes reading, writing, and playing games.", explanation: "All items in the list are in the same '-ing' (gerund) form." },
+                        { type: "mcq", question: "______ it was late, he decided to finish his work.", options: ["And", "Although", "So"], answer: "Although", explanation: "The subordinating conjunction 'Although' correctly shows the contrast between the two ideas." },
+                        { type: "mcq", question: "I will bring the snacks, ______ you will bring the drinks.", options: ["and", "because", "if"], answer: "and", explanation: "The coordinating conjunction 'and' correctly joins the two equal, independent clauses." },
+                        { type: "mcq", question: "He is not only a great student ______ a talented athlete.", options: ["or", "but also", "and"], answer: "but also", explanation: "'Not only' is always paired with 'but also' in a correlative conjunction." }
+                    ]
+                },
+                {
+                    id: "interjections",
+                    title: "Interjections",
+                    questions: [
+                        // Knowledge
+                        { type: 'mcq', question: "What is the primary function of an interjection?", options: ["To modify a verb", "To connect two clauses", "To express sudden emotion", "To describe a noun"], answer: "To express sudden emotion", explanation: "Interjections are outbursts of feeling, like 'Wow!' or 'Ouch!'." },
+                        { type: 'mcq', question: "An interjection is grammatically ______ from the rest of the sentence.", options: ["dependent", "connected", "necessary", "independent"], answer: "independent", explanation: "You can remove an interjection, and the sentence will still be grammatically complete." },
+                        { type: 'mcq', question: "For a strong interjection, you should use a(n)...", options: ["Comma", "Period", "Exclamation Mark", "Semicolon"], answer: "Exclamation Mark", explanation: "An exclamation mark shows strong feeling, while a comma is used for milder interjections." },
+                        { type: 'mcq', question: "Which of the following is an interjection used to express pain?", options: ["Hooray!", "Hmm...", "Ouch!", "Well,"], answer: "Ouch!", explanation: "'Ouch!' is a direct expression of sudden pain." },
+                        { type: 'mcq', question: "In which type of writing are interjections most commonly and appropriately used?", options: ["Scientific reports", "Business emails", "Creative writing and dialogue", "Legal documents"], answer: "Creative writing and dialogue", explanation: "Interjections make characters sound more realistic and are generally too informal for other types of writing." },
+                        // True/False
+                        { type: "tf", question: "A sentence is grammatically incorrect if it does not contain an interjection.", options: ["True", "False", "Partially True", "Partially False"], answer: "False", explanation: "Interjections are grammatically separate and are never required for a sentence to be correct." },
+                        { type: "tf", question: "The same interjection can express different emotions depending on the context and punctuation.", options: ["True", "False", "Partially True", "Partially False"], answer: "True", explanation: "For example, 'Oh.' (realization), 'Oh!' (surprise), and 'Oh?' (question) all convey different feelings." },
+                        { type: "tf", question: "Interjections should be used frequently in formal essays to make them more exciting.", options: ["True", "False", "Partially True", "Partially False"], answer: "False", explanation: "Interjections are considered too informal for academic or professional writing." },
+                        { type: "tf", question: "An interjection must always be a single word.", options: ["True", "False", "Partially True", "Partially False"], answer: "False", explanation: "Interjections can be phrases as well, such as 'Oh no!' or 'Well done!'" },
+                        { type: "tf", question: "If an interjection is followed by a comma, the next word should be capitalized.", options: ["True", "False", "Partially True", "Partially False"], answer: "False", explanation: "After a comma, the next word begins with a lowercase letter unless it is a proper noun or 'I'." },
+                        // Matching
+                        { type: 'matching', question: "Match the interjection to the emotion it most likely expresses.", premises: ["Wow!", "Ouch!", "Phew!", "Aha!", "Um..."], options: ["Pain", "Relief", "Surprise or Joy", "Hesitation", "Realization"], answers: ["Surprise or Joy", "Pain", "Relief", "Realization", "Hesitation"], explanation: "Each interjection carries a specific emotional weight." },
+                        { type: 'matching', question: "Match the situation to the most appropriate interjection.", premises: ["You just won the lottery.", "You stubbed your toe.", "You're not sure of the answer.", "A friend gives you a nice gift.", "You see something gross."], options: ["Ouch!", "Yippee!", "Aww!", "Yuck!", "Er..."], answers: ["Yippee!", "Ouch!", "Er...", "Aww!", "Yuck!"], explanation: "Choosing the right interjection depends entirely on the context of the situation." },
+                        { type: 'matching', question: "Match the punctuation to the level of emotion.", premises: ["Oh!", "Oh.", "Oh?", "Well,", "Hey!"], options: ["Mild realization", "Strong surprise", "Mild pause", "Questioning surprise", "Strong attention-getter"], answers: ["Strong surprise", "Mild realization", "Questioning surprise", "Mild pause", "Strong attention-getter"], explanation: "The punctuation mark is a key indicator of the intended tone and emotion." },
+                        { type: 'matching', question: "Match the interjection to its category.", premises: ["Bravo!", "Oops!", "Shh!", "Indeed.", "Goodness!"], options: ["Mistake", "Agreement", "Approval", "Surprise", "Command"], answers: ["Approval", "Mistake", "Command", "Agreement", "Surprise"], explanation: "Interjections can serve different functions, from expressing emotion to giving a command." },
+                        { type: 'matching', question: "Match the informal sentence with a more formal alternative.", premises: ["Wow, the data is really clear.", "Ugh, this chapter is so boring.", "Oops, I made a calculation error.", "Aha! So that's the solution.", "Hmm, I'll need to check that source."], options: ["I will need to verify that source.", "The data is compelling.", "The solution is now evident.", "I have identified a calculation error.", "This chapter is rather tedious."], answers: ["The data is compelling.", "This chapter is rather tedious.", "I have identified a calculation error.", "The solution is now evident.", "I will need to verify that source."], explanation: "In formal writing, emotions expressed by interjections are often replaced with more descriptive and objective language." },
+                        // Analytical
+                        { type: "mcq", question: "Which sentence uses the interjection with the correct punctuation for a mild emotion?", options: ["Well! I guess we can go.", "Well, I guess we can go.", "Well. I guess we can go."], answer: "Well, I guess we can go.", explanation: "A comma is used to set off a mild interjection or pause at the beginning of a sentence." },
+                        { type: "mcq", question: "____! I completely forgot about the meeting.", options: ["Hooray", "Oh no", "Bravo"], answer: "Oh no", explanation: "'Oh no' is the most appropriate interjection to express the negative feeling of forgetting something important." },
+                        { type: "mcq", question: "In the sentence, 'The answer, I think, is, uh, five,' the word 'uh' functions as a(n)...", options: ["Adverb", "Conjunction", "Interjection", "Adjective"], answer: "Interjection", explanation: "'Uh' is used here to show hesitation and is grammatically separate from the rest of the sentence." },
+                        { type: "mcq", question: "Which of the following sentences would be most appropriate in a formal school report?", options: ["Wow, the author's argument was amazing!", "The author's argument was, like, totally persuasive.", "The author's argument was highly persuasive."], answer: "The author's argument was highly persuasive.", explanation: "Formal writing avoids informal interjections ('Wow') and filler words ('like') in favor of more objective, descriptive language." },
+                        { type: "mcq", question: "A character in a story says, 'My goodness! Is that a real diamond?' The interjection 'My goodness' primarily shows...", options: ["Pain", "Surprise", "Hesitation", "Disgust"], answer: "Surprise", explanation: "'My goodness' is a common interjection used to express shock or surprise." }
+                    ]
+                }
+            ]
+        };
+    }
+    
+    function getOpenEndedData() {
+        return {
+            topics: [
+                {
+                    id: "adjectives_adverbs",
+                    title: "Adjectives vs Adverbs",
+                    questions: [
+                        { question: "In your own words, explain the fundamental difference between an adjective and an adverb.", modelAnswer: "An adjective describes a person, place, or thing (a noun or pronoun). An adverb describes an action (a verb) or another descriptive word (an adjective or adverb). Adjectives describe 'things,' while adverbs describe 'how things are done.'" },
+                        { question: "Write one sentence where 'fast' is used as an adjective, and another where 'fast' is used as an adverb.", modelAnswer: "Adjective: 'That is a <b>fast</b> car.' Adverb: 'She runs very <b>fast</b>.'" },
+                        { question: "Why is the sentence 'She sings good' incorrect? What should it be and why?", modelAnswer: "It's incorrect because 'good' is an adjective, but the word needs to describe the verb 'sings'. You need an adverb for that. The correct sentence is 'She sings <b>well</b>.'" },
+                        { question: "Create a sentence that uses an adverb to modify an adjective.", modelAnswer: "The movie was <b>incredibly</b> exciting. ('incredibly' is an adverb modifying the adjective 'exciting')." },
+                        { question: "Create a sentence that uses an adverb to modify another adverb.", modelAnswer: "He finished the race <b>almost</b> too quickly. ('almost' is an adverb modifying the adverb 'too')." },
+                        { question: "Use the verb 'look' in a sentence where it is followed by an adjective, and explain your choice.", modelAnswer: "Sentence: 'You look <b>happy</b> today.' Explanation: 'Look' is used as a linking verb here, connecting the subject 'You' to the adjective 'happy' which describes your state." },
+                        { question: "Use the verb 'look' in a sentence where it is followed by an adverb, and explain your choice.", modelAnswer: "Sentence: 'She looked <b>carefully</b> at the map.' Explanation: 'Looked' is an action verb here, and the adverb 'carefully' describes HOW she performed the action of looking." },
+                        { question: "What is a 'flat adverb'? Give an example other than 'fast' or 'hard'.", modelAnswer: "A flat adverb is an adverb that has the same form as its adjective counterpart (no -ly ending). Examples include 'late', 'early', 'high', 'low', or 'straight'." },
+                        { question: "Correct the misplaced modifier in this sentence: 'The student returned the book to the library that was overdue.'", modelAnswer: "Correct: 'The student returned the overdue book to the library.' The modifier 'overdue' should be next to 'book,' the word it describes." },
+                        { question: "Explain the difference in meaning between 'He works hard' and 'He hardly works'.", modelAnswer: "'He works hard' means he puts in a lot of effort. 'He hardly works' means he puts in almost no effort at all. The adverb 'hardly' has a negative meaning." }
+                    ]
+                },
+                {
+                    id: "mastering_punctuation",
+                    title: "Mastering Punctuation",
+                    questions: [
+                        { question: "What are the three ways to fix a comma splice? Provide an example.", modelAnswer: "A comma splice is joining two sentences with only a comma. Example: 'I am tired, I want to go home.' Fixes: 1. Use a period: 'I am tired. I want to go home.' 2. Use a semicolon: 'I am tired; I want to go home.' 3. Use a comma and a FANBOYS conjunction: 'I am tired, so I want to go home.'" },
+                        { question: "Explain the difference between 'its' and 'it's' and use each correctly in a sentence.", modelAnswer: "'Its' is a possessive pronoun that shows ownership. 'It's' is a contraction for 'it is'. Sentences: 'The dog wagged <b>its</b> tail.' '<b>It's</b> a beautiful day.'" },
+                        { question: "What is an Oxford comma, and why can it be important for clarity?", modelAnswer: "The Oxford comma is the final comma in a list before the conjunction 'and' or 'or'. It can be important for clarity to avoid ambiguity. For example, 'I'd like to thank my parents, Taylor Swift, and the principal' is clear. Without the final comma, it could sound like Taylor Swift and the principal ARE my parents." },
+                        { question: "When should you use a semicolon instead of a period to join two sentences?", modelAnswer: "You should use a semicolon when the two sentences are very closely related in meaning. A semicolon suggests a strong connection between the two thoughts, while a period creates a full stop and separation." },
+                        { question: "Write a sentence that correctly uses a colon to introduce a list.", modelAnswer: "For my camping trip, I need to pack three essential things: a tent, a sleeping bag, and a flashlight. (The part before the colon is a complete sentence)." },
+                        { question: "Correct the punctuation in this sentence: She asked 'Whats for dinner'.", modelAnswer: "Correct: She asked, \"What's for dinner?\" (You need a comma before the quote, an apostrophe in 'What's', a question mark inside the quote, and quotation marks)." },
+                        { question: "Explain the difference between a non-essential clause and an essential clause, and how they are punctuated.", modelAnswer: "A non-essential clause adds extra information and can be removed without changing the sentence's core meaning; it is set off by commas. An essential clause is necessary to identify the noun and is not set off by commas. Example (non-essential): 'My brother, who lives in Ohio, is tall.' Example (essential): 'The brother who lives in Ohio is tall' (implies I have other brothers elsewhere)." },
+                        { question: "Write a sentence that shows possession for a plural noun that ends in 's'.", modelAnswer: "The <b>students'</b> projects were all displayed in the hallway." },
+                        { question: "What is the difference in function between an em dash (—) and a hyphen (-)?", modelAnswer: "An em dash (—) is used to create an emphatic interruption or set off an explanation, similar to parentheses but with more force. A hyphen (-) is used to join words together, such as in a compound adjective ('well-behaved child')." },
+                        { question: "Punctuate the following sentence correctly: He is a tall strong man and he plays basketball.", modelAnswer: "He is a tall, strong man, and he plays basketball. (A comma is needed between the coordinate adjectives 'tall' and 'strong', and another comma is needed before 'and' because it joins two independent clauses)." }
+                    ]
+                },
+                {
+                    id: "prepositions_conjunctions",
+                    title: "Prepositions & Conjunctions",
+                    questions: [
+                        { question: "In your own words, what is the main job of a preposition?", modelAnswer: "A preposition's main job is to show the relationship between a noun or pronoun and another part of the sentence. It often tells you about location (under, over), time (before, after), or direction (to, from)." },
+                        { question: "What is the difference between a coordinating conjunction and a subordinating conjunction?", modelAnswer: "A coordinating conjunction (like 'and', 'but') joins two equal parts, like two complete sentences. A subordinating conjunction (like 'because', 'if') joins an unequal part (a dependent clause) to a complete sentence, showing a relationship like cause or condition." },
+                        { question: "Create a sentence that uses the correlative conjunctions 'neither/nor' with correct parallel structure.", modelAnswer: "<b>Neither</b> the teacher <b>nor</b> the students knew the answer. (The structure 'the teacher' and 'the students' are parallel)." },
+                        { question: "Identify the prepositional phrase(s) in this sentence: 'The bird in the tree sang a song for the people below.'", modelAnswer: "There are two prepositional phrases: 'in the tree' and 'for the people'." },
+                        { question: "Correct the error in this sentence: 'The argument was between the three friends.'", modelAnswer: "Correct: 'The argument was <b>among</b> the three friends.' ('Between' is for two people/things; 'among' is for three or more)." },
+                        { question: "Combine these two sentences into one complex sentence using a subordinating conjunction: 'The game was cancelled. It rained heavily.'", modelAnswer: "The game was cancelled <b>because</b> it rained heavily. OR <b>Because</b> it rained heavily, the game was cancelled." },
+                        { question: "Combine these two sentences into one compound sentence using a coordinating conjunction: 'He studied hard. He failed the test.'", modelAnswer: "He studied hard, <b>but</b> he failed the test." },
+                        { question: "What is faulty parallelism? Give an example.", modelAnswer: "Faulty parallelism occurs when items in a list or comparison are not in the same grammatical form. Example: 'I enjoy hiking, swimming, and to read books.' It should be 'I enjoy hiking, swimming, and reading books.'" },
+                        { question: "Is it grammatically wrong to end a sentence with a preposition? Explain briefly.", modelAnswer: "No, it is not grammatically wrong. It is a myth from older grammar rules. In modern English, it is often more natural and perfectly acceptable to end a sentence with a preposition, such as 'What are you waiting for?'" },
+                        { question: "What is the object of the preposition in this sentence: 'She gave the letter to him.'?", modelAnswer: "The object of the preposition 'to' is the pronoun 'him'." }
+                    ]
+                },
+                {
+                    id: "interjections",
+                    title: "Interjections",
+                    questions: [
+                        { question: "In your own words, what is an interjection?", modelAnswer: "An interjection is a word or short phrase that shows a burst of emotion or feeling, like 'Wow!', 'Ouch!', or 'Oh no!'. It's grammatically separate from the rest of the sentence." },
+                        { question: "Explain the difference in punctuation for a strong interjection versus a mild one.", modelAnswer: "A strong interjection is followed by an exclamation mark (!), and the next sentence starts with a capital letter (e.g., 'Hooray! We won.'). A mild interjection is followed by a comma (,), and the next word is lowercase (e.g., 'Well, I'm not sure.')." },
+                        { question: "Write one sentence using an interjection to show surprise, and another to show hesitation.", modelAnswer: "Surprise: '<b>Goodness!</b> I didn't see you there.' Hesitation: '<b>Um,</b> I think the answer is C.'" },
+                        { question: "Why should you avoid using interjections in formal writing like a school report?", modelAnswer: "Interjections are considered too informal and conversational for formal writing. Formal writing aims to be objective, and interjections are very subjective and emotional. Instead of 'Wow, the results were good,' you should write 'The results were excellent.'" },
+                        { question: "What does it mean for an interjection to be 'grammatically independent'?", modelAnswer: "It means the interjection is not a functional part of the sentence's structure. You can remove it completely, and the sentence will still be grammatically correct and make sense." },
+                        { question: "Create a short line of dialogue for a story where a character uses an interjection to show pain.", modelAnswer: "'<b>Ouch!</b>' Maria cried, pulling her hand back from the hot stove." },
+                        { question: "How can the same interjection, like 'Oh,' convey different meanings?", modelAnswer: "The meaning can change based on context and punctuation. 'Oh.' can show realization. 'Oh!' can show surprise. 'Oh?' can show confusion or a question." },
+                        { question: "Give an example of an interjection that is a phrase instead of a single word.", modelAnswer: "Examples include 'Oh no!', 'Well done!', 'Good grief!', or 'Of course!'" },
+                        { question: "What is the difference between an interjection like 'yikes' and a filler word like 'like'?", modelAnswer: "An interjection like 'yikes' expresses a genuine, specific emotion (fear or shock). A filler word like 'like' is often used as a verbal pause or habit in conversation and doesn't carry a specific emotional meaning. Both are informal." },
+                        { question: "Rewrite this sentence to be more formal by removing the interjection: 'Phew, I'm so glad I finished that project.'", modelAnswer: "Formal version: 'I am relieved to have finished that project.'" }
+                    ]
+                }
+            ]
+        };
+    }
+    
+    function getSimulationData() {
+        return {
+            topics: [
+                {
+                    id: "adjectives_adverbs",
+                    title: "Adjectives vs Adverbs",
+                    puzzles: [
+                        {
+                            instruction: "Use the words from the tile bank to rewrite the sentence in the box below, making it more descriptive.",
+                            base: ["The", "cat", "walked", "."],
+                            tiles: ["quietly", "black", "graceful", "very"],
+                            validator: (sentence) => {
+                                const normalized = sentence.trim().toLowerCase().replace(/\s+/g, ' ');
+                                const correctPattern1 = "the graceful black cat walked very quietly.";
+                                const correctPattern2 = "the black graceful cat walked very quietly.";
+                                if (normalized === correctPattern1 || normalized === correctPattern2) {
+                                    return { isCorrect: true, feedback: "Excellent! You used adjectives to describe the cat and adverbs to describe how it walked." };
+                                }
+                                return { isCorrect: false, feedback: "Not quite. Remember to place adjectives before the noun (cat) and adverbs near the verb (walked)." };
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: "punctuation",
+                    title: "Punctuation",
+                    puzzles: [
+                        {
+                            instruction: "Fix this run-on sentence by combining the two parts. Use the tiles from the bank.",
+                            base: ["She went to the store", "she bought milk"],
+                            tiles: [",", "and", ";", "."],
+                            validator: (sentence) => {
+                                const normalized = sentence.trim().replace(/\s+/g, ' ');
+                                const correctPattern1 = "She went to the store, and she bought milk.";
+                                const correctPattern2 = "She went to the store; she bought milk.";
+                                if (normalized === correctPattern1 || normalized === correctPattern2) {
+                                    return { isCorrect: true, feedback: "Great job! You correctly separated the two complete sentences." };
+                                }
+                                return { isCorrect: false, feedback: "Try again. A run-on sentence needs either a semicolon or a comma with a conjunction (like 'and') to be correct." };
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: "prepositions_conjunctions",
+                    title: "Prepositions & Conjunctions",
+                    puzzles: [
+                        {
+                            instruction: "Connect the ideas. Choose the best word from the bank to logically link the two sentences.",
+                            base: ["He was tired", "he went to bed."],
+                            tiles: ["so", "during", "but", "with"],
+                            validator: (sentence) => {
+                                const normalized = sentence.trim().toLowerCase().replace(/\s+/g, ' ');
+                                if (normalized === "he was tired, so he went to bed." || normalized === "he was tired so he went to bed.") {
+                                    return { isCorrect: true, feedback: "Perfect! 'So' correctly shows the result of him being tired." };
+                                }
+                                return { isCorrect: false, feedback: "That doesn't create a logical link. 'So' shows a result. Prepositions like 'during' don't connect full sentences this way." };
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: "interjections",
+                    title: "Interjections",
+                    puzzles: [
+                        {
+                            instruction: "Add emotion. Choose an interjection from the bank that shows relief and add it to the sentence.",
+                            base: ["I finished the test."],
+                            tiles: ["Wow!", "Ouch!", "Phew.", "Hmm,"],
+                            validator: (sentence) => {
+                                const normalized = sentence.trim().replace(/\s+/g, ' ');
+                                if (normalized.toLowerCase() === "phew, i finished the test." || normalized.toLowerCase() === "phew! i finished the test.") {
+                                    return { isCorrect: true, feedback: "Exactly! 'Phew' is the perfect interjection to show relief." };
+                                }
+                                return { isCorrect: false, feedback: "That interjection doesn't quite fit. 'Phew' is the best choice to express relief." };
+                            }
+                        }
+                    ]
+                }
+            ]
+        };
+    }
+
+    </script>
+</body>
+</html>
